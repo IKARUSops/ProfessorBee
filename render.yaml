@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: aire-bee
+    env: docker
+    plan: starter
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini

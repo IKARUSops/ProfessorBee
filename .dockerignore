@@ -1,0 +1,58 @@
+# Dependencies
+node_modules
+.venv
+__pycache__
+*.pyc
+.env
+
+
+# Next.js
+.next
+out
+dist
+build
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*.sublime-*
+.DS_Store
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# OS
+Thumbs.db
+*.pem
+
+# CI/CD
+.github
+.gitlab-ci.yml
+
+# Documentation
+README.md
+DOCUMENTATION.md
+DEPLOYMENT.md
+worklog.md
+
+# Development
+examples
+download
+db
+skills
+agent-ctx

@@ -1,0 +1,5259 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-honey: #FFB800;
+  --color-honey-light: #FFD54F;
+  --color-honey-dark: #E6A600;
+  --color-amber-warm: #FF8F00;
+  --color-honey-glow: rgba(255, 184, 0, 0.3);
+  --color-honeycomb: #F5D76E;
+  --color-dark-stripe: #1a1a2e;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.98 0.01 85);
+  --foreground: oklch(0.2 0.02 270);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.02 270);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.02 270);
+  --primary: oklch(0.75 0.17 80);
+  --primary-foreground: oklch(0.15 0.02 270);
+  --secondary: oklch(0.95 0.02 85);
+  --secondary-foreground: oklch(0.2 0.02 270);
+  --muted: oklch(0.95 0.01 85);
+  --muted-foreground: oklch(0.5 0.02 270);
+  --accent: oklch(0.92 0.05 85);
+  --accent-foreground: oklch(0.2 0.02 270);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.88 0.03 85);
+  --input: oklch(0.92 0.02 85);
+  --ring: oklch(0.75 0.17 80);
+  --chart-1: oklch(0.75 0.17 80);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.65 0.15 30);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.97 0.02 85);
+  --sidebar-foreground: oklch(0.2 0.02 270);
+  --sidebar-primary: oklch(0.75 0.17 80);
+  --sidebar-primary-foreground: oklch(0.15 0.02 270);
+  --sidebar-accent: oklch(0.92 0.05 85);
+  --sidebar-accent-foreground: oklch(0.2 0.02 270);
+  --sidebar-border: oklch(0.88 0.03 85);
+  --sidebar-ring: oklch(0.75 0.17 80);
+}
+
+.dark {
+  --background: oklch(0.15 0.02 270);
+  --foreground: oklch(0.95 0.01 85);
+  --card: oklch(0.2 0.02 270);
+  --card-foreground: oklch(0.95 0.01 85);
+  --popover: oklch(0.2 0.02 270);
+  --popover-foreground: oklch(0.95 0.01 85);
+  --primary: oklch(0.75 0.17 80);
+  --primary-foreground: oklch(0.15 0.02 270);
+  --secondary: oklch(0.25 0.02 270);
+  --secondary-foreground: oklch(0.95 0.01 85);
+  --muted: oklch(0.25 0.02 270);
+  --muted-foreground: oklch(0.65 0.02 270);
+  --accent: oklch(0.3 0.04 270);
+  --accent-foreground: oklch(0.95 0.01 85);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.75 0.17 80);
+  --chart-1: oklch(0.75 0.17 80);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.2 0.02 270);
+  --sidebar-foreground: oklch(0.95 0.01 85);
+  --sidebar-primary: oklch(0.75 0.17 80);
+  --sidebar-primary-foreground: oklch(0.15 0.02 270);
+  --sidebar-accent: oklch(0.3 0.04 270);
+  --sidebar-accent-foreground: oklch(0.95 0.01 85);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.75 0.17 80);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ================================================================== */
+/*  Honeycomb pattern                                                  */
+/* ================================================================== */
+.honeycomb-bg {
+  background-image: 
+    linear-gradient(30deg, rgba(255, 184, 0, 0.04) 12%, transparent 12.5%, transparent 87%, rgba(255, 184, 0, 0.04) 87.5%),
+    linear-gradient(150deg, rgba(255, 184, 0, 0.04) 12%, transparent 12.5%, transparent 87%, rgba(255, 184, 0, 0.04) 87.5%),
+    linear-gradient(30deg, rgba(255, 184, 0, 0.04) 12%, transparent 12.5%, transparent 87%, rgba(255, 184, 0, 0.04) 87.5%),
+    linear-gradient(150deg, rgba(255, 184, 0, 0.04) 12%, transparent 12.5%, transparent 87%, rgba(255, 184, 0, 0.04) 87.5%),
+    linear-gradient(60deg, rgba(255, 200, 50, 0.03) 25%, transparent 25.5%, transparent 75%, rgba(255, 200, 50, 0.03) 75%),
+    linear-gradient(60deg, rgba(255, 200, 50, 0.03) 25%, transparent 25.5%, transparent 75%, rgba(255, 200, 50, 0.03) 75%);
+  background-size: 80px 140px;
+  background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px;
+}
+
+.dark .honeycomb-bg {
+  background-image: 
+    linear-gradient(30deg, rgba(255, 184, 0, 0.06) 12%, transparent 12.5%, transparent 87%, rgba(255, 184, 0, 0.06) 87.5%),
+    linear-gradient(150deg, rgba(255, 184, 0, 0.06) 12%, transparent 12.5%, transparent 87%, rgba(255, 184, 0, 0.06) 87.5%),
+    linear-gradient(30deg, rgba(255, 184, 0, 0.06) 12%, transparent 12.5%, transparent 87%, rgba(255, 184, 0, 0.06) 87.5%),
+    linear-gradient(150deg, rgba(255, 184, 0, 0.06) 12%, transparent 12.5%, transparent 87%, rgba(255, 184, 0, 0.06) 87.5%),
+    linear-gradient(60deg, rgba(255, 200, 50, 0.05) 25%, transparent 25.5%, transparent 75%, rgba(255, 200, 50, 0.05) 75%),
+    linear-gradient(60deg, rgba(255, 200, 50, 0.05) 25%, transparent 25.5%, transparent 75%, rgba(255, 200, 50, 0.05) 75%);
+}
+
+/* ================================================================== */
+/*  Glass morphism                                                     */
+/* ================================================================== */
+.glass {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.dark .glass {
+  background: rgba(20, 20, 40, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-dark {
+  background: rgba(26, 26, 46, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Glass hover effect */
+.glass-hover {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-hover:hover {
+  border-color: rgba(255, 184, 0, 0.3);
+  box-shadow: 0 0 12px rgba(255, 184, 0, 0.08);
+}
+.dark .glass-hover:hover {
+  border-color: rgba(255, 184, 0, 0.25);
+  box-shadow: 0 0 16px rgba(255, 184, 0, 0.06);
+}
+
+/* ================================================================== */
+/*  Warm gradient backgrounds                                          */
+/* ================================================================== */
+.warm-gradient {
+  background: linear-gradient(135deg, 
+    #FFF8E1 0%, 
+    #FFECB3 20%, 
+    #FFE082 40%, 
+    #FFD54F 60%, 
+    #FFCA28 80%, 
+    #FFC107 100%
+  );
+}
+
+.warm-gradient-soft {
+  background: linear-gradient(180deg,
+    #FFFDE7 0%,
+    #FFF8E1 25%,
+    #FFF3E0 50%,
+    #FFE0B2 75%,
+    #FFCC80 100%
+  );
+}
+
+.dark .warm-gradient-soft {
+  background: linear-gradient(180deg,
+    #0d0d1a 0%,
+    #121225 25%,
+    #151528 50%,
+    #1a1a30 75%,
+    #1e1e35 100%
+  );
+}
+
+/* ================================================================== */
+/*  Bee pulse animation                                                */
+/* ================================================================== */
+@keyframes bee-pulse {
+  0%, 100% { 
+    box-shadow: 0 0 0 0 rgba(255, 184, 0, 0.4);
+  }
+  50% { 
+    box-shadow: 0 0 0 12px rgba(255, 184, 0, 0);
+  }
+}
+
+.bee-pulse {
+  animation: bee-pulse 2s ease-in-out infinite;
+}
+
+/* ================================================================== */
+/*  Status pulse ring animation                                        */
+/* ================================================================== */
+@keyframes status-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 184, 0, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(255, 184, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 184, 0, 0);
+  }
+}
+
+.status-pulse-ring {
+  animation: status-ring 1.5s ease-in-out infinite;
+}
+
+@keyframes status-ring-purple {
+  0% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.4); }
+  70% { box-shadow: 0 0 0 6px rgba(168, 85, 247, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0); }
+}
+
+.status-pulse-ring-purple {
+  animation: status-ring-purple 1.5s ease-in-out infinite;
+}
+
+@keyframes status-ring-green {
+  0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.4); }
+  70% { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+.status-pulse-ring-green {
+  animation: status-ring-green 1.5s ease-in-out infinite;
+}
+
+/* ================================================================== */
+/*  Float animation                                                    */
+/* ================================================================== */
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.gentle-float {
+  animation: gentle-float 3s ease-in-out infinite;
+}
+
+/* ================================================================== */
+/*  Shimmer effect                                                     */
+/* ================================================================== */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.3) 50%, 
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* ================================================================== */
+/*  Honey drip animation                                               */
+/* ================================================================== */
+@keyframes honey-drip {
+  0% { transform: translateY(-10px) scaleY(0.8); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(5px) scaleY(1.1); opacity: 0; }
+}
+
+.honey-drip {
+  animation: honey-drip 3s ease-in-out infinite;
+}
+
+.honey-drip-1 { animation-delay: 0s; }
+.honey-drip-2 { animation-delay: 0.8s; }
+.honey-drip-3 { animation-delay: 1.6s; }
+
+/* ================================================================== */
+/*  Custom scrollbar                                                   */
+/* ================================================================== */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 184, 0, 0.3);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 184, 0, 0.5);
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 184, 0, 0.25);
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 184, 0, 0.4);
+}
+
+/* ================================================================== */
+/*  Message bubble animation                                           */
+/* ================================================================== */
+@keyframes message-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.message-animate {
+  animation: message-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ================================================================== */
+/*  Typing dots animation                                              */
+/* ================================================================== */
+@keyframes typing-dot {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+}
+
+.typing-dot:nth-child(1) { animation: typing-dot 1.4s ease-in-out infinite 0s; }
+.typing-dot:nth-child(2) { animation: typing-dot 1.4s ease-in-out infinite 0.2s; }
+.typing-dot:nth-child(3) { animation: typing-dot 1.4s ease-in-out infinite 0.4s; }
+
+/* ================================================================== */
+/*  Bee typing bounce animation                                        */
+/* ================================================================== */
+@keyframes bee-type-bounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-4px) rotate(-5deg); }
+  75% { transform: translateY(-4px) rotate(5deg); }
+}
+
+.bee-type-bounce {
+  animation: bee-type-bounce 1s ease-in-out infinite;
+}
+
+/* ================================================================== */
+/*  Honey glow effect                                                  */
+/* ================================================================== */
+@keyframes honey-glow {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(255, 184, 0, 0.2), 0 0 8px rgba(255, 184, 0, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 8px rgba(255, 184, 0, 0.4), 0 0 20px rgba(255, 184, 0, 0.15);
+  }
+}
+
+.honey-glow {
+  animation: honey-glow 3s ease-in-out infinite;
+}
+
+/* ================================================================== */
+/*  Focus ring with honey color                                        */
+/* ================================================================== */
+input:focus-within + .honey-focus-ring,
+textarea:focus-within + .honey-focus-ring {
+  opacity: 1;
+}
+
+/* ================================================================== */
+/*  Subtle text glow for headings                                      */
+/* ================================================================== */
+.text-glow-honey {
+  text-shadow: 0 0 20px rgba(255, 184, 0, 0.15);
+}
+
+.dark .text-glow-honey {
+  text-shadow: 0 0 24px rgba(255, 184, 0, 0.2);
+}
+
+/* ================================================================== */
+/*  Rotating gradient border                                           */
+/* ================================================================== */
+@keyframes gradient-rotate {
+  0% { --gradient-angle: 0deg; }
+  100% { --gradient-angle: 360deg; }
+}
+
+/* ================================================================== */
+/*  Animated gradient border glow for chat input                       */
+/* ================================================================== */
+@keyframes border-glow {
+  0%, 100% {
+    border-color: rgba(255, 184, 0, 0.15);
+    box-shadow: 0 0 4px rgba(255, 184, 0, 0.05);
+  }
+  50% {
+    border-color: rgba(255, 184, 0, 0.35);
+    box-shadow: 0 0 12px rgba(255, 184, 0, 0.12);
+  }
+}
+
+.border-glow-animate {
+  animation: border-glow 3s ease-in-out infinite;
+}
+
+.dark .border-glow-animate {
+  animation: border-glow-dark 3s ease-in-out infinite;
+}
+
+@keyframes border-glow-dark {
+  0%, 100% {
+    border-color: rgba(255, 184, 0, 0.08);
+    box-shadow: 0 0 4px rgba(255, 184, 0, 0.03);
+  }
+  50% {
+    border-color: rgba(255, 184, 0, 0.2);
+    box-shadow: 0 0 12px rgba(255, 184, 0, 0.08);
+  }
+}
+
+/* ================================================================== */
+/*  Input focus glow - pulses when focused                             */
+/* ================================================================== */
+@keyframes input-focus-glow {
+  0%, 100% {
+    box-shadow: 0 0 6px rgba(255, 184, 0, 0.15), 0 0 12px rgba(255, 184, 0, 0.05);
+    border-color: rgba(255, 184, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 10px rgba(255, 184, 0, 0.25), 0 0 20px rgba(255, 184, 0, 0.1);
+    border-color: rgba(255, 184, 0, 0.5);
+  }
+}
+
+.input-focused-glow {
+  animation: input-focus-glow 2s ease-in-out infinite;
+}
+
+.dark .input-focused-glow {
+  box-shadow: 0 0 8px rgba(255, 184, 0, 0.1), 0 0 16px rgba(255, 184, 0, 0.03);
+}
+
+@keyframes input-focus-glow-dark {
+  0%, 100% {
+    box-shadow: 0 0 6px rgba(255, 184, 0, 0.08), 0 0 12px rgba(255, 184, 0, 0.02);
+    border-color: rgba(255, 184, 0, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 10px rgba(255, 184, 0, 0.15), 0 0 20px rgba(255, 184, 0, 0.05);
+    border-color: rgba(255, 184, 0, 0.3);
+  }
+}
+
+.dark .input-focused-glow {
+  animation: input-focus-glow-dark 2s ease-in-out infinite;
+}
+
+/* ================================================================== */
+/*  Voice button honey glow                                            */
+/* ================================================================== */
+@keyframes voice-honey-glow {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(255, 184, 0, 0.2), 0 0 8px rgba(255, 184, 0, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 8px rgba(255, 184, 0, 0.4), 0 0 16px rgba(255, 184, 0, 0.15);
+  }
+}
+
+.voice-honey-glow {
+  animation: voice-honey-glow 1.5s ease-in-out infinite;
+}
+
+/* ================================================================== */
+/*  Particle trail effect (CSS-based mouse trail)                      */
+/* ================================================================== */
+[data-particle-trail]::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 184, 0, 0.6), transparent);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease;
+}
+
+/* ================================================================== */
+/*  Bee trail animation                                                */
+/* ================================================================== */
+@keyframes bee-trail {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+.bee-trail-dot {
+  animation: bee-trail 1.5s ease-out infinite;
+}
+
+/* ================================================================== */
+/*  Ripple effect for buttons                                          */
+/* ================================================================== */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 184, 0, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease, opacity 0.6s ease;
+  opacity: 0;
+}
+
+.ripple:active::after {
+  width: 200px;
+  height: 200px;
+  opacity: 1;
+  transition: 0s;
+}
+
+/* ================================================================== */
+/*  Gradient text animation                                            */
+/* ================================================================== */
+@keyframes gradient-text {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.gradient-text-animate {
+  background-size: 200% 200%;
+  animation: gradient-text 4s ease infinite;
+}
+
+/* ================================================================== */
+/*  Sparkle burst animation                                            */
+/* ================================================================== */
+@keyframes sparkle-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--sparkle-x, 20px), var(--sparkle-y, -20px)) scale(0);
+  }
+}
+
+.sparkle-particle {
+  animation: sparkle-burst 0.8s ease-out forwards;
+}
+
+/* ================================================================== */
+/*  Hexagon float animation (rotating)                                 */
+/* ================================================================== */
+@keyframes hex-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: var(--hex-opacity, 0.04);
+  }
+  50% {
+    transform: translateY(-10px) rotate(30deg);
+    opacity: calc(var(--hex-opacity, 0.04) * 1.5);
+  }
+}
+
+.hex-float {
+  animation: hex-float var(--hex-duration, 12s) ease-in-out infinite;
+}
+
+/* ================================================================== */
+/*  Animated gradient ring for bee scene                               */
+/* ================================================================== */
+@keyframes ring-glow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animated-ring {
+  position: relative;
+}
+
+.animated-ring::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 184, 0, 0.1),
+    rgba(255, 184, 0, 0.3),
+    rgba(255, 143, 0, 0.2),
+    rgba(255, 184, 0, 0.05),
+    rgba(255, 184, 0, 0.1)
+  );
+  animation: ring-glow 4s linear infinite;
+  z-index: -1;
+  border-radius: 24px;
+}
+
+.dark .animated-ring::before {
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 184, 0, 0.05),
+    rgba(255, 184, 0, 0.2),
+    rgba(255, 143, 0, 0.15),
+    rgba(255, 184, 0, 0.03),
+    rgba(255, 184, 0, 0.05)
+  );
+}
+
+/* ================================================================== */
+/*  Bounce counter animation                                           */
+/* ================================================================== */
+@keyframes bounce-count {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.3); }
+  60% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+.bounce-count {
+  animation: bounce-count 0.4s ease-out;
+}
+
+/* ================================================================== */
+/*  Powered by AI badge animation                                      */
+/* ================================================================== */
+@keyframes ai-badge-glow {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(255, 184, 0, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 10px rgba(255, 184, 0, 0.2);
+  }
+}
+
+.ai-badge-glow {
+  animation: ai-badge-glow 3s ease-in-out infinite;
+}
+
+/* ================================================================== */
+/*  Hover lift effect                                                  */
+/* ================================================================== */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 184, 0, 0.15);
+}
+
+/* ================================================================== */
+/*  Glass with honey tint                                              */
+/* ================================================================== */
+.glass-honey {
+  background: rgba(255, 248, 225, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 184, 0, 0.15);
+}
+
+.dark .glass-honey {
+  background: rgba(30, 25, 15, 0.7);
+  border: 1px solid rgba(255, 184, 0, 0.1);
+}
+
+/* ================================================================== */
+/*  Toast notification styling (honey-themed)                          */
+/* ================================================================== */
+[data-sonner-toast] {
+  border: 1px solid rgba(255, 184, 0, 0.15) !important;
+  background: rgba(255, 248, 225, 0.9) !important;
+  backdrop-filter: blur(12px) !important;
+  color: #92400e !important;
+}
+
+.dark [data-sonner-toast] {
+  background: rgba(30, 25, 15, 0.9) !important;
+  border-color: rgba(255, 184, 0, 0.1) !important;
+  color: #FFD54F !important;
+}
+
+/* ================================================================== */
+/*  Responsive adjustments                                             */
+/* ================================================================== */
+@media (max-height: 700px) {
+  .warm-gradient-soft {
+    background: linear-gradient(180deg,
+      #FFFDE7 0%,
+      #FFF8E1 50%,
+      #FFE0B2 100%
+    );
+  }
+  .dark .warm-gradient-soft {
+    background: linear-gradient(180deg,
+      #0d0d1a 0%,
+      #121225 50%,
+      #1a1a30 100%
+    );
+  }
+}
+
+/* ================================================================== */
+/*  Selection color                                                    */
+/* ================================================================== */
+::selection {
+  background: rgba(255, 184, 0, 0.25);
+  color: #92400e;
+}
+
+.dark ::selection {
+  background: rgba(255, 184, 0, 0.3);
+  color: #FFD54F;
+}
+
+/* ================================================================== */
+/*  Focus rings — better dark mode                                     */
+/* ================================================================== */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid rgba(255, 184, 0, 0.5);
+  outline-offset: 2px;
+  border-radius: 8px;
+  transition: outline-color 0.2s ease;
+}
+
+.dark button:focus-visible,
+.dark a:focus-visible,
+.dark input:focus-visible {
+  outline: 2px solid rgba(255, 184, 0, 0.6);
+}
+
+/* ================================================================== */
+/*  Sidebar message dark mode overrides                                */
+/* ================================================================== */
+.dark .bg-white\/60 {
+  background: rgba(30, 30, 50, 0.6);
+}
+
+.dark .bg-honey\/10 {
+  background: rgba(255, 184, 0, 0.08);
+}
+
+.dark .bg-amber-50\/80 {
+  background: rgba(255, 184, 0, 0.08);
+}
+
+.dark .bg-amber-50 {
+  background: rgba(255, 184, 0, 0.08);
+}
+
+.dark .bg-amber-100 {
+  background: rgba(255, 184, 0, 0.12);
+}
+
+.dark .bg-amber-50\/60 {
+  background: rgba(255, 184, 0, 0.06);
+}
+
+/* ================================================================== */
+/*  Intro overlay dark mode                                            */
+/* ================================================================== */
+.dark .bg-gradient-to-br.from-amber-50 {
+  background: linear-gradient(to bottom right, #1a1520, #151520, #1a1525);
+}
+
+/* ================================================================== */
+/*  About panel links dark mode                                        */
+/* ================================================================== */
+.dark .bg-amber-100.text-amber-700 {
+  background: rgba(255, 184, 0, 0.12);
+  color: #FFD54F;
+}
+
+.dark .bg-violet-100.text-violet-700 {
+  background: rgba(139, 92, 246, 0.12);
+  color: #c4b5fd;
+}
+
+/* ================================================================== */
+/*  Keyboard shortcut kbd dark mode                                    */
+/* ================================================================== */
+.dark kbd {
+  background: rgba(255, 184, 0, 0.08) !important;
+  color: #FFD54F !important;
+  border-color: rgba(255, 184, 0, 0.12) !important;
+}
+
+/* ================================================================== */
+/*  Bee flight path SVG dash animation                                 */
+/* ================================================================== */
+@keyframes bee-flight-dash {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.bee-flight-path-line {
+  stroke-dasharray: 8 12;
+  animation: bee-flight-dash 15s linear infinite;
+}
+
+/* ================================================================== */
+/*  Marquee / ticker animation                                         */
+/* ================================================================== */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ================================================================== */
+/*  Message bubble hover glow                                          */
+/* ================================================================== */
+.msg-bubble-hover {
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.msg-bubble-hover:hover {
+  box-shadow: 0 0 12px rgba(255, 184, 0, 0.1), 0 2px 8px rgba(255, 184, 0, 0.05);
+}
+.dark .msg-bubble-hover:hover {
+  box-shadow: 0 0 12px rgba(255, 184, 0, 0.06), 0 2px 8px rgba(255, 184, 0, 0.03);
+}
+
+/* ================================================================== */
+/*  Typing cursor blink for streaming text                             */
+/* ================================================================== */
+@keyframes cursor-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: #FFB800;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  animation: cursor-blink 1s step-end infinite;
+}
+
+/* ================================================================== */
+/*  Message tail (arrow) for assistant bubbles                         */
+/* ================================================================== */
+.msg-tail-assistant::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 12px;
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-right: 6px solid rgba(255, 255, 255, 0.65);
+}
+.dark .msg-tail-assistant::before {
+  border-right-color: rgba(20, 20, 40, 0.7);
+}
+
+/* ================================================================== */
+/*  Message tail (arrow) for user bubbles                              */
+/* ================================================================== */
+.msg-tail-user::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: 12px;
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 6px solid rgba(255, 184, 0, 0.15);
+}
+.dark .msg-tail-user::after {
+  border-left-color: rgba(255, 184, 0, 0.1);
+}
+
+/* ================================================================== */
+/*  Research highlight card hover                                      */
+/* ================================================================== */
+.research-card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.research-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 184, 0, 0.12);
+  border-color: rgba(255, 184, 0, 0.2);
+}
+.dark .research-card-hover:hover {
+  box-shadow: 0 6px 20px rgba(255, 184, 0, 0.06);
+  border-color: rgba(255, 184, 0, 0.12);
+}
+
+/* ================================================================== */
+/*  Reaction button styles                                             */
+/* ================================================================== */
+.reaction-btn {
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.15s ease;
+}
+.msg-bubble-hover:hover .reaction-btn,
+.reaction-btn.reaction-active {
+  opacity: 1;
+  transform: scale(1);
+}
+.reaction-btn:hover {
+  background-color: rgba(255, 184, 0, 0.1);
+}
+.reaction-btn.reaction-active {
+  background-color: rgba(255, 184, 0, 0.15);
+}
+
+/* ================================================================== */
+/*  Footer link icon styles                                            */
+/* ================================================================== */
+.footer-link-icon {
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.footer-link-icon:hover {
+  color: #FFB800;
+  transform: scale(1.15);
+}
+
+/* ================================================================== */
+/*  Organic wave clip-paths for message bubbles                       */
+/* ================================================================== */
+.msg-wave-user {
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% 85%,
+    95% 88%, 88% 93%, 78% 97%, 65% 100%,
+    50% 98%, 35% 95%, 20% 97%, 8% 94%, 0% 90%
+  );
+}
+
+.msg-wave-assistant {
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% 90%,
+    92% 94%, 80% 97%, 65% 95%,
+    50% 98%, 35% 100%, 22% 97%, 12% 93%, 5% 88%, 0% 85%
+  );
+}
+
+/* ================================================================== */
+/*  Emotion-based gradient backgrounds for assistant messages          */
+/* ================================================================== */
+.msg-emotion-happy {
+  background: linear-gradient(135deg, rgba(255, 248, 225, 0.85), rgba(255, 236, 179, 0.75)) !important;
+}
+.dark .msg-emotion-happy {
+  background: linear-gradient(135deg, rgba(40, 30, 10, 0.85), rgba(50, 35, 15, 0.75)) !important;
+}
+
+.msg-emotion-thinking {
+  background: linear-gradient(135deg, rgba(245, 240, 255, 0.85), rgba(230, 220, 250, 0.75)) !important;
+}
+.dark .msg-emotion-thinking {
+  background: linear-gradient(135deg, rgba(25, 20, 45, 0.85), rgba(35, 25, 55, 0.75)) !important;
+}
+
+.msg-emotion-serious {
+  background: linear-gradient(135deg, rgba(240, 240, 245, 0.85), rgba(230, 230, 235, 0.75)) !important;
+}
+.dark .msg-emotion-serious {
+  background: linear-gradient(135deg, rgba(20, 20, 35, 0.85), rgba(25, 25, 40, 0.75)) !important;
+}
+
+/* ================================================================== */
+/*  Bee wings decoration SVG near assistant messages                   */
+/* ================================================================== */
+.bee-wings-deco {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  opacity: 0.15;
+  animation: wings-flutter 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes wings-flutter {
+  0%, 100% { transform: scaleX(1) rotate(0deg); opacity: 0.15; }
+  25% { transform: scaleX(0.85) rotate(-3deg); opacity: 0.2; }
+  75% { transform: scaleX(0.9) rotate(2deg); opacity: 0.18; }
+}
+
+.dark .bee-wings-deco {
+  opacity: 0.1;
+}
+
+/* ================================================================== */
+/*  Vignette effect for 3D scene area                                  */
+/* ================================================================== */
+.scene-vignette::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    rgba(0, 0, 0, 0.06) 80%,
+    rgba(0, 0, 0, 0.12) 100%
+  );
+  z-index: 5;
+}
+
+.dark .scene-vignette::after {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    rgba(0, 0, 0, 0.15) 80%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+}
+
+/* ================================================================== */
+/*  Glow effect below bee (surface light reflection)                   */
+/* ================================================================== */
+.bee-surface-glow {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 20px;
+  background: radial-gradient(ellipse, rgba(255, 184, 0, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+  filter: blur(4px);
+}
+
+.dark .bee-surface-glow {
+  background: radial-gradient(ellipse, rgba(255, 184, 0, 0.08) 0%, transparent 70%);
+}
+
+/* ================================================================== */
+/*  Enhanced animated ring - more visible with softer glow             */
+/* ================================================================== */
+.animated-ring-enhanced::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 184, 0, 0.15),
+    rgba(255, 184, 0, 0.4),
+    rgba(255, 143, 0, 0.3),
+    rgba(255, 200, 50, 0.15),
+    rgba(255, 184, 0, 0.08),
+    rgba(255, 184, 0, 0.15)
+  );
+  animation: ring-glow 4s linear infinite;
+  z-index: -1;
+  border-radius: 24px;
+  filter: blur(0.5px);
+}
+
+.dark .animated-ring-enhanced::before {
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 184, 0, 0.08),
+    rgba(255, 184, 0, 0.3),
+    rgba(255, 143, 0, 0.2),
+    rgba(255, 200, 50, 0.1),
+    rgba(255, 184, 0, 0.05),
+    rgba(255, 184, 0, 0.08)
+  );
+}
+
+/* ================================================================== */
+/*  Research card enhanced hover - lift + explore text                 */
+/* ================================================================== */
+.research-card-enhanced {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease;
+}
+
+.research-card-enhanced:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(255, 184, 0, 0.15);
+  border-color: rgba(255, 184, 0, 0.25);
+}
+
+.dark .research-card-enhanced:hover {
+  box-shadow: 0 12px 30px rgba(255, 184, 0, 0.08);
+  border-color: rgba(255, 184, 0, 0.15);
+}
+
+.research-card-explore {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.research-card-enhanced:hover .research-card-explore {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ================================================================== */
+/*  Floating icon animation for research cards                         */
+/* ================================================================== */
+@keyframes icon-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+.icon-float-anim {
+  animation: icon-float 3s ease-in-out infinite;
+}
+
+/* ================================================================== */
+/*  Send button pulse animation                                        */
+/* ================================================================== */
+@keyframes send-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 184, 0, 0.4); }
+  50% { transform: scale(1.1); box-shadow: 0 0 12px rgba(255, 184, 0, 0.3); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 184, 0, 0); }
+}
+
+.send-pulse-anim {
+  animation: send-pulse 0.4s ease-out;
+}
+
+/* ================================================================== */
+/*  Voice button honey-colored ring pulse (instead of red)             */
+/* ================================================================== */
+@keyframes voice-honey-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255, 184, 0, 0.5); }
+  70% { box-shadow: 0 0 0 10px rgba(255, 184, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 184, 0, 0); }
+}
+
+.voice-honey-ring-pulse {
+  animation: voice-honey-ring 1.5s ease-in-out infinite;
+  background: linear-gradient(135deg, #FFB800, #FF8F00) !important;
+  color: white !important;
+  border: none !important;
+}
+
+/* ================================================================== */
+/*  Welcome state - pulsing "Start a conversation" text               */
+/* ================================================================== */
+@keyframes welcome-pulse {
+  0%, 100% { opacity: 0.4; transform: translateY(0); }
+  50% { opacity: 0.8; transform: translateY(-2px); }
+}
+
+.welcome-pulse-text {
+  animation: welcome-pulse 3s ease-in-out infinite;
+}
+
+/* ================================================================== */
+/*  Typing cursor animation for placeholder suggestions               */
+/* ================================================================== */
+@keyframes placeholder-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.placeholder-cursor-anim::after {
+  content: '|';
+  animation: placeholder-cursor 1s step-end infinite;
+  color: rgba(255, 184, 0, 0.6);
+  font-weight: 300;
+}
+
+/* ================================================================== */
+/*  Status text crossfade transition                                   */
+/* ================================================================== */
+.status-text-transition {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* ================================================================== */
+/*  Publication card styles                                            */
+/* ================================================================== */
+.publication-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.publication-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 184, 0, 0.08);
+  border-color: rgba(255, 184, 0, 0.2);
+}
+
+.dark .publication-card:hover {
+  box-shadow: 0 6px 16px rgba(255, 184, 0, 0.04);
+  border-color: rgba(255, 184, 0, 0.12);
+}
+
+/* ================================================================== */
+/*  Session history list item styles                                   */
+/* ================================================================== */
+.session-item {
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.session-item:hover {
+  background-color: rgba(255, 184, 0, 0.06);
+  border-color: rgba(255, 184, 0, 0.15);
+}
+
+.dark .session-item:hover {
+  background-color: rgba(255, 184, 0, 0.04);
+  border-color: rgba(255, 184, 0, 0.1);
+}
+
+/* ================================================================== */
+/*  Delete confirmation overlay                                        */
+/* ================================================================== */
+.delete-confirm-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: inherit;
+  z-index: 10;
+}
+
+.dark .delete-confirm-overlay {
+  background: rgba(20, 20, 40, 0.9);
+}
+
+/* ================================================================== */
+/*  Mobile responsive: compact header, scrollable cards, compact chips */
+/* ================================================================== */
+@media (max-width: 639px) {
+  .compact-header {
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+  }
+  
+  .compact-header-logo {
+    width: 2rem;
+    height: 2rem;
+  }
+  
+  .compact-header-logo span {
+    font-size: 0.875rem;
+  }
+  
+  .compact-header-title {
+    font-size: 0.875rem;
+  }
+  
+  .compact-header-subtitle {
+    font-size: 8px;
+  }
+  
+  .scroll-cards-horizontal {
+    display: flex;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    padding-bottom: 0.5rem;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .scroll-cards-horizontal > * {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    min-width: 220px;
+  }
+  
+  .compact-chips {
+    gap: 0.25rem;
+  }
+  
+  .compact-chips button {
+    padding: 0.125rem 0.5rem;
+    font-size: 0.625rem;
+  }
+}
+
+/* ================================================================== */
+/*  iOS safe area padding for input bar                                */
+/* ================================================================== */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .safe-area-input {
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* ================================================================== */
+/*  Input honey glow - focused                                         */
+/* ================================================================== */
+@keyframes input-honey-glow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(255, 184, 0, 0.1), 0 0 20px rgba(255, 184, 0, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(255, 184, 0, 0.2), 0 0 30px rgba(255, 184, 0, 0.08);
+  }
+}
+
+.input-honey-glow {
+  animation: input-honey-glow 2.5s ease-in-out infinite;
+}
+
+.dark .input-honey-glow {
+  animation: input-honey-glow-dark 2.5s ease-in-out infinite;
+}
+
+@keyframes input-honey-glow-dark {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(255, 184, 0, 0.06), 0 0 16px rgba(255, 184, 0, 0.02);
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(255, 184, 0, 0.12), 0 0 28px rgba(255, 184, 0, 0.04);
+  }
+}
+
+/* ================================================================== */
+/*  Bee wave/spin animation for welcome state                          */
+/* ================================================================== */
+@keyframes bee-wave {
+  0%, 80%, 100% { transform: rotate(0deg) scale(1); }
+  85% { transform: rotate(15deg) scale(1.05); }
+  90% { transform: rotate(-10deg) scale(1.02); }
+  95% { transform: rotate(8deg) scale(1.03); }
+}
+
+@keyframes bee-spin {
+  0%, 85%, 100% { transform: rotateY(0deg); }
+  90% { transform: rotateY(180deg); }
+  95% { transform: rotateY(360deg); }
+}
+
+.bee-wave-anim {
+  animation: bee-wave 12s ease-in-out infinite;
+}
+
+.bee-spin-anim {
+  animation: bee-spin 15s ease-in-out infinite;
+}
+
+/* ================================================================== */
+/*  Task 12-a: Message bubble depth (layered shadows + gradient + inset) */
+/* ================================================================== */
+.msg-depth-assistant {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 4px 12px rgba(0, 0, 0, 0.03),
+    0 12px 24px rgba(255, 184, 0, 0.04);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+  border-left: 3px solid rgba(255, 184, 0, 0.35) !important;
+}
+.dark .msg-depth-assistant {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.15),
+    0 4px 12px rgba(0, 0, 0, 0.1),
+    0 12px 24px rgba(255, 184, 0, 0.03);
+  border-left: 3px solid rgba(255, 184, 0, 0.25) !important;
+}
+.msg-depth-assistant::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 2px rgba(0, 0, 0, 0.02);
+  pointer-events: none;
+}
+.dark .msg-depth-assistant::after {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 -1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.msg-depth-user {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 4px 12px rgba(255, 184, 0, 0.05),
+    0 12px 24px rgba(255, 184, 0, 0.03);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+  border-right: 3px solid rgba(255, 143, 0, 0.35) !important;
+}
+.dark .msg-depth-user {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.15),
+    0 4px 12px rgba(255, 184, 0, 0.04),
+    0 12px 24px rgba(255, 184, 0, 0.02);
+  border-right: 3px solid rgba(255, 143, 0, 0.2) !important;
+}
+.msg-depth-user::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 2px rgba(0, 0, 0, 0.02);
+  pointer-events: none;
+}
+.dark .msg-depth-user::after {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), inset 0 -1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* ================================================================== */
+/*  Task 12-a: Noise texture overlay on root container                  */
+/* ================================================================== */
+.noise-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+.dark .noise-texture::before {
+  opacity: 0.04;
+}
+
+/* ================================================================== */
+/*  Task 12-a: Hex spinner for loading skeleton                        */
+/* ================================================================== */
+@keyframes hex-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.hex-spinner {
+  animation: hex-spin 2s linear infinite;
+}
+
+@keyframes ellipsis-dots {
+  0%, 20% { content: '.'; }
+  40% { content: '..'; }
+  60%, 100% { content: '...'; }
+}
+
+.loading-ellipsis::after {
+  content: '...';
+  animation: ellipsis-dots 1.5s steps(3) infinite;
+}
+
+@keyframes progress-fill {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.loading-progress {
+  animation: progress-fill 3s ease-out forwards;
+}
+
+/* ================================================================== */
+/*  Task 12-a: Research card shimmer sweep on hover                    */
+/* ================================================================== */
+.research-card-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.research-card-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+
+.research-card-shimmer:hover::after {
+  left: 120%;
+}
+
+.dark .research-card-shimmer::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 184, 0, 0.08), transparent);
+}
+
+.research-card-glow-rose:hover { box-shadow: 0 0 20px rgba(244, 63, 94, 0.12); }
+.research-card-glow-violet:hover { box-shadow: 0 0 20px rgba(139, 92, 246, 0.12); }
+.research-card-glow-amber:hover { box-shadow: 0 0 20px rgba(255, 184, 0, 0.12); }
+.research-card-glow-emerald:hover { box-shadow: 0 0 20px rgba(16, 185, 129, 0.12); }
+
+@keyframes icon-bounce-hover {
+  0% { transform: scale(1) translateY(0); }
+  40% { transform: scale(1.25) translateY(-4px); }
+  60% { transform: scale(0.95) translateY(1px); }
+  80% { transform: scale(1.05) translateY(-1px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+.research-card-enhanced:hover .icon-bounce-target {
+  animation: icon-bounce-hover 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ================================================================== */
+/*  Task 12-a: Chat input animated gradient border when focused         */
+/* ================================================================== */
+@keyframes input-border-rotate {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.input-focused-wrapper {
+  position: relative;
+}
+
+.input-focused-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, #FFB800, #FF8F00, #FFD54F, #FFB800);
+  background-size: 300% 100%;
+  animation: input-border-rotate 3s ease infinite;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.input-focused-wrapper.input-glow-active::before {
+  opacity: 1;
+}
+
+@keyframes bee-input-bounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-3px) rotate(-5deg); }
+  75% { transform: translateY(-3px) rotate(5deg); }
+}
+
+.bee-input-bounce {
+  animation: bee-input-bounce 1.5s ease-in-out infinite;
+}
+
+.input-honey-glow-outer {
+  transition: box-shadow 0.3s ease;
+}
+
+.input-honey-glow-outer.input-glow-active {
+  box-shadow: 0 0 15px rgba(255, 184, 0, 0.15), 0 0 30px rgba(255, 184, 0, 0.05);
+}
+
+.dark .input-honey-glow-outer.input-glow-active {
+  box-shadow: 0 0 15px rgba(255, 184, 0, 0.1), 0 0 30px rgba(255, 184, 0, 0.03);
+}
+
+/* ================================================================== */
+/*  Task 12-a: Confetti particle for happy state                       */
+/* ================================================================== */
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--confetti-x, 0px), var(--confetti-y, 80px)) rotate(var(--confetti-rotate, 360deg)) scale(0.3);
+  }
+}
+
+.confetti-particle {
+  animation: confetti-fall var(--confetti-duration, 1.2s) ease-out forwards;
+}
+
+/* ================================================================== */
+/*  Task 12-a: Cursor honey trail                                      */
+/* ================================================================== */
+.cursor-trail-dot {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 184, 0, 0.4), rgba(255, 184, 0, 0.1));
+  transition: transform 0.15s ease-out, opacity 0.3s ease;
+}
+
+/* ================================================================== */
+/*  Task 12-a: Welcome overlay honeycomb grid stagger                   */
+/* ================================================================== */
+@keyframes honeycomb-grid-in {
+  0% { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+  60% { transform: scale(1.05) rotate(2deg); }
+  100% { opacity: var(--hex-grid-opacity, 0.08); transform: scale(1) rotate(0deg); }
+}
+
+.honeycomb-grid-cell {
+  animation: honeycomb-grid-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--hex-grid-delay, 0s);
+  opacity: 0;
+}
+
+@keyframes welcome-bee-entrance {
+  0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+  50% { transform: scale(1.15) rotate(10deg); opacity: 1; }
+  70% { transform: scale(0.95) rotate(-5deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.welcome-bee-entrance {
+  animation: welcome-bee-entrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes welcome-glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 184, 0, 0.2), 0 0 40px rgba(255, 184, 0, 0.1); }
+  50% { box-shadow: 0 0 30px rgba(255, 184, 0, 0.35), 0 0 60px rgba(255, 184, 0, 0.15); }
+}
+
+.welcome-glow-pulse {
+  animation: welcome-glow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes honey-particle-float {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(var(--honey-float-y, -60px)) translateX(var(--honey-float-x, 10px)); opacity: 0; }
+}
+
+.honey-particle-float {
+  animation: honey-particle-float var(--honey-float-duration, 4s) ease-in-out infinite;
+  animation-delay: var(--honey-float-delay, 0s);
+}
+
+/* ================================================================== */
+/*  Task 16-a: Advanced Styling Improvements                           */
+/* ================================================================== */
+
+/* 1. Conversation Header glass with honey border */
+.conversation-header {
+  background: rgba(255, 248, 225, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 184, 0, 0.15);
+  border-radius: 12px;
+}
+.dark .conversation-header {
+  background: rgba(30, 25, 15, 0.6);
+  border-color: rgba(255, 184, 0, 0.1);
+}
+
+/* 2. Thinking indicator pulsing glow */
+@keyframes thinking-glow {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(255, 184, 0, 0.1), 0 0 8px rgba(255, 184, 0, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 8px rgba(255, 184, 0, 0.2), 0 0 20px rgba(255, 184, 0, 0.1);
+  }
+}
+.thinking-glow {
+  animation: thinking-glow 2s ease-in-out infinite;
+}
+.dark .thinking-glow {
+  animation: thinking-glow-dark 2s ease-in-out infinite;
+}
+@keyframes thinking-glow-dark {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(255, 184, 0, 0.05), 0 0 8px rgba(255, 184, 0, 0.02);
+  }
+  50% {
+    box-shadow: 0 0 8px rgba(255, 184, 0, 0.1), 0 0 20px rgba(255, 184, 0, 0.05);
+  }
+}
+
+/* 3. Bigger bouncing honey dots for thinking indicator */
+@keyframes honey-bounce {
+  0%, 60%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-8px) scale(1.1); }
+}
+.honey-dot:nth-child(1) { animation: honey-bounce 1.2s ease-in-out infinite 0s; }
+.honey-dot:nth-child(2) { animation: honey-bounce 1.2s ease-in-out infinite 0.15s; }
+.honey-dot:nth-child(3) { animation: honey-bounce 1.2s ease-in-out infinite 0.3s; }
+
+/* 4. Spinning hexagon for thinking indicator */
+@keyframes hex-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.hex-spin-slow {
+  animation: hex-spin 3s linear infinite;
+}
+
+/* 5. Timestamp fade-in */
+@keyframes timestamp-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.timestamp-fade-in {
+  animation: timestamp-fade 0.4s ease-out forwards;
+}
+
+/* 6. Quick reply chip shimmer on hover */
+@keyframes chip-shimmer {
+  0% { background-position: -100% 0; }
+  100% { background-position: 200% 0; }
+}
+.chip-shimmer-hover {
+  position: relative;
+  overflow: hidden;
+}
+.chip-shimmer-hover::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 184, 0, 0.08) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  background-position: -100% 0;
+  pointer-events: none;
+  transition: none;
+}
+.chip-shimmer-hover:hover::after {
+  animation: chip-shimmer 0.8s ease-out;
+}
+.dark .chip-shimmer-hover::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 184, 0, 0.06) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+}
+
+/* 7. Chip border-bottom glow on hover */
+@keyframes chip-border-glow {
+  0%, 100% { border-bottom-color: rgba(255, 184, 0, 0.15); }
+  50% { border-bottom-color: rgba(255, 184, 0, 0.4); }
+}
+.chip-hover-glow:hover {
+  border-bottom: 2px solid rgba(255, 184, 0, 0.3);
+  animation: chip-border-glow 1.5s ease-in-out infinite;
+}
+
+/* 8. Message bubble entrance pop shadow */
+@keyframes msg-pop-shadow {
+  0% { box-shadow: 0 0 0 0 rgba(255, 184, 0, 0.4); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 184, 0, 0); }
+}
+.msg-enter-shadow {
+  animation: msg-pop-shadow 0.4s ease-out;
+}
+
+/* 9. Message border flash - user (right border) */
+@keyframes msg-flash-right {
+  0% { border-right-color: rgba(255, 143, 0, 0.8); }
+  100% { border-right-color: rgba(255, 143, 0, 0.15); }
+}
+.msg-border-flash-right {
+  animation: msg-flash-right 0.4s ease-out;
+}
+
+/* 10. Message border flash - assistant (left border) */
+@keyframes msg-flash-left {
+  0% { border-left-color: rgba(255, 184, 0, 0.8); }
+  100% { border-left-color: rgba(255, 184, 0, 0.3); }
+}
+.msg-border-flash-left {
+  animation: msg-flash-left 0.4s ease-out;
+}
+
+/* 11. Scene bottom fade for smooth transition */
+.scene-bottom-fade::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 30%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 253, 231, 0.8) 60%,
+    rgba(255, 253, 231, 1) 100%
+  );
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 6;
+}
+.dark .scene-bottom-fade::after {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(13, 13, 26, 0.8) 60%,
+    rgba(13, 13, 26, 1) 100%
+  );
+}
+
+/* 12. Dark mode circular reveal overlay */
+.dark-mode-reveal {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+@keyframes dark-reveal {
+  0% { clip-path: circle(0% at var(--reveal-x, 50%) var(--reveal-y, 50%)); }
+  100% { clip-path: circle(150% at var(--reveal-x, 50%) var(--reveal-y, 50%)); }
+}
+.dark-reveal-animate {
+  animation: dark-reveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes dark-reveal-reverse {
+  0% { clip-path: circle(150% at var(--reveal-x, 50%) var(--reveal-y, 50%)); }
+  100% { clip-path: circle(0% at var(--reveal-x, 50%) var(--reveal-y, 50%)); }
+}
+.dark-reveal-animate-reverse {
+  animation: dark-reveal-reverse 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 13. Conversation scroll fade at top */
+.conversation-scroll-fade {
+  position: relative;
+}
+.conversation-scroll-fade::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background: linear-gradient(to bottom, rgba(255, 253, 231, 0.9), transparent);
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.conversation-scroll-fade.scroll-not-at-top::before {
+  opacity: 1;
+}
+.dark .conversation-scroll-fade::before {
+  background: linear-gradient(to bottom, rgba(13, 13, 26, 0.9), transparent);
+}
+
+/* 14. Search highlight */
+.search-highlight {
+  background-color: rgba(255, 184, 0, 0.35);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+  font-weight: 600;
+}
+.dark .search-highlight {
+  background-color: rgba(255, 184, 0, 0.25);
+}
+
+/* 15. Skip to content link */
+.skip-to-content {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  padding: 8px 16px;
+  background: #FFB800;
+  color: #1a1a2e;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 0 0 8px 8px;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-to-content:focus {
+  top: 0;
+}
+
+/* 16. Copy button animation */
+.copy-btn-animate {
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.copy-btn-animate:active {
+  transform: scale(0.85);
+}
+.copy-btn-copied {
+  opacity: 1 !important;
+  animation: copy-pop 0.3s ease-out;
+}
+@keyframes copy-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* 17. Time divider pill */
+.time-divider-pill {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* 18. Glass glow for scroll-to-bottom button */
+.glass-glow {
+  background: rgba(255, 184, 0, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 0 20px rgba(255, 184, 0, 0.15), 0 0 40px rgba(255, 184, 0, 0.05);
+}
+.dark .glass-glow {
+  background: rgba(255, 184, 0, 0.06);
+  box-shadow: 0 0 20px rgba(255, 184, 0, 0.1), 0 0 40px rgba(255, 184, 0, 0.03);
+}
+
+/* 19. Stat card hover */
+.stat-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stat-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 184, 0, 0.08);
+}
+
+/* 20. Focus-visible outlines with honey theme */
+*:focus-visible {
+  outline: none;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid rgba(255, 184, 0, 0.5);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* 21. Reduce motion */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+.reduce-motion .gentle-float,
+.reduce-motion .hex-float,
+.reduce-motion .honey-particle-float,
+.reduce-motion .bee-type-bounce,
+.reduce-motion .bee-trail-dot,
+.reduce-motion .confetti-particle,
+.reduce-motion .sparkle-particle,
+.reduce-motion .cursor-trail-dot,
+.reduce-motion .marquee-track {
+  animation: none !important;
+}
+
+/* ================================================================== */
+/*  TASK 18-a: Major Styling Improvements                              */
+/* ================================================================== */
+
+/* 1. Enhanced Message Bubble - Glassmorphism gradient overlay per emotion */
+.msg-glassmorphism-happy {
+  background-image: linear-gradient(135deg, rgba(255, 248, 225, 0.6), rgba(255, 236, 179, 0.4)) !important;
+  background-blend-mode: overlay !important;
+}
+.msg-glassmorphism-thinking {
+  background-image: linear-gradient(135deg, rgba(245, 240, 255, 0.6), rgba(220, 210, 250, 0.4)) !important;
+  background-blend-mode: overlay !important;
+}
+.msg-glassmorphism-serious {
+  background-image: linear-gradient(135deg, rgba(230, 240, 250, 0.6), rgba(210, 225, 240, 0.4)) !important;
+  background-blend-mode: overlay !important;
+}
+.dark .msg-glassmorphism-happy {
+  background-image: linear-gradient(135deg, rgba(80, 60, 10, 0.5), rgba(60, 45, 15, 0.3)) !important;
+}
+.dark .msg-glassmorphism-thinking {
+  background-image: linear-gradient(135deg, rgba(50, 30, 80, 0.5), rgba(40, 25, 65, 0.3)) !important;
+}
+.dark .msg-glassmorphism-serious {
+  background-image: linear-gradient(135deg, rgba(30, 40, 60, 0.5), rgba(25, 35, 55, 0.3)) !important;
+}
+
+/* Pressed paper inner shadow on messages */
+.msg-inner-shadow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04), inset 0 0 8px rgba(255, 184, 0, 0.02);
+  pointer-events: none;
+}
+.dark .msg-inner-shadow::after {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15), inset 0 0 8px rgba(255, 184, 0, 0.02);
+}
+
+/* Avatar pulse on new message */
+@keyframes avatar-pulse-new {
+  0% { box-shadow: 0 0 0 0 rgba(255, 184, 0, 0.5); transform: scale(1); }
+  50% { box-shadow: 0 0 0 6px rgba(255, 184, 0, 0); transform: scale(1.08); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 184, 0, 0); transform: scale(1); }
+}
+.avatar-pulse-new {
+  animation: avatar-pulse-new 0.8s ease-out;
+}
+
+/* Subtle text-shadow for message content depth */
+.msg-text-depth {
+  text-shadow: 0 0.5px 0.5px rgba(0, 0, 0, 0.04);
+}
+.dark .msg-text-depth {
+  text-shadow: 0 0.5px 0.5px rgba(255, 255, 255, 0.03);
+}
+
+/* 2. Header Refinement - Frosted glass with increased blur */
+.header-frosted {
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  background: rgba(255, 253, 231, 0.75);
+}
+.dark .header-frosted {
+  background: rgba(13, 13, 26, 0.8);
+}
+
+/* Animated gradient line at bottom of header */
+@keyframes header-gradient-line {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.header-gradient-line::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 184, 0, 0.4), rgba(255, 143, 0, 0.3), rgba(255, 184, 0, 0.4), transparent);
+  background-size: 200% 100%;
+  animation: header-gradient-line 3s ease-in-out infinite;
+}
+.dark .header-gradient-line::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 184, 0, 0.25), rgba(255, 143, 0, 0.15), rgba(255, 184, 0, 0.25), transparent);
+  background-size: 200% 100%;
+}
+
+/* Refined typography with letter-spacing */
+.header-title-refined {
+  letter-spacing: 0.04em;
+  font-weight: 800;
+  font-feature-settings: 'kern' 1;
+}
+
+/* 3. Chat Input Enhancement - Breathing glow */
+@keyframes input-breathing-glow {
+  0%, 100% {
+    box-shadow: 0 0 6px rgba(255, 184, 0, 0.08), 0 0 12px rgba(255, 184, 0, 0.03);
+  }
+  50% {
+    box-shadow: 0 0 10px rgba(255, 184, 0, 0.15), 0 0 20px rgba(255, 184, 0, 0.06);
+  }
+}
+.input-breathing-glow {
+  animation: input-breathing-glow 3s ease-in-out infinite;
+}
+.dark .input-breathing-glow {
+  animation: input-breathing-glow-dark 3s ease-in-out infinite;
+}
+@keyframes input-breathing-glow-dark {
+  0%, 100% {
+    box-shadow: 0 0 6px rgba(255, 184, 0, 0.04), 0 0 12px rgba(255, 184, 0, 0.01);
+  }
+  50% {
+    box-shadow: 0 0 10px rgba(255, 184, 0, 0.08), 0 0 20px rgba(255, 184, 0, 0.03);
+  }
+}
+
+/* Character limit indicator styles */
+.char-limit-warn {
+  color: #f59e0b;
+  font-weight: 600;
+  animation: char-limit-flash 0.5s ease-in-out;
+}
+.char-limit-danger {
+  color: #ef4444;
+  font-weight: 700;
+  animation: char-limit-flash 0.3s ease-in-out;
+}
+@keyframes char-limit-flash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Send button active micro-animation */
+@keyframes send-btn-activate {
+  0% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(0.9) rotate(-5deg); }
+  50% { transform: scale(1.12) rotate(0deg); }
+  75% { transform: scale(1.04) rotate(2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.send-btn-active-anim {
+  animation: send-btn-activate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Gradient placeholder text */
+.input-placeholder-gradient::placeholder {
+  background: linear-gradient(90deg, rgba(156, 131, 62, 0.5), rgba(255, 184, 0, 0.4));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 4. Sidebar/History Panel - Hover preview */
+.sidebar-item-hover-preview {
+  position: relative;
+  overflow: hidden;
+}
+.sidebar-item-hover-preview::after {
+  content: attr(data-preview);
+  position: absolute;
+  bottom: -100%;
+  left: 0;
+  right: 0;
+  padding: 4px 8px;
+  background: rgba(255, 184, 0, 0.08);
+  border-top: 1px solid rgba(255, 184, 0, 0.1);
+  font-size: 9px;
+  color: rgba(0, 0, 0, 0.5);
+  transition: bottom 0.2s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dark .sidebar-item-hover-preview::after {
+  background: rgba(255, 184, 0, 0.05);
+  color: rgba(255, 255, 255, 0.4);
+}
+.sidebar-item-hover-preview:hover::after {
+  bottom: 0;
+}
+
+/* Slide-in animation for sidebar */
+@keyframes sidebar-slide-in {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.sidebar-slide-in {
+  animation: sidebar-slide-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Delete confirmation animation */
+@keyframes delete-confirm-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-2px); }
+  40% { transform: translateX(2px); }
+  60% { transform: translateX(-1px); }
+  80% { transform: translateX(1px); }
+}
+.delete-confirm-shake {
+  animation: delete-confirm-shake 0.4s ease-in-out;
+}
+
+/* Session relative timestamp */
+.session-timestamp {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 5. Research Cards - 3D tilt on hover */
+.research-card-3d {
+  transform-style: preserve-3d;
+  perspective: 800px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.research-card-3d:hover {
+  transform: perspective(800px) rotateX(2deg) rotateY(-2deg) translateY(-4px);
+  box-shadow: 12px 12px 30px rgba(255, 184, 0, 0.12), -2px -2px 8px rgba(255, 184, 0, 0.04);
+}
+.dark .research-card-3d:hover {
+  box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.3), -1px -1px 6px rgba(255, 184, 0, 0.04);
+}
+
+/* Gradient animated border on hover */
+@keyframes card-gradient-border {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.research-card-gradient-border {
+  position: relative;
+}
+.research-card-gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(255, 184, 0, 0), rgba(255, 184, 0, 0.3), rgba(255, 143, 0, 0.2), rgba(255, 184, 0, 0), rgba(255, 184, 0, 0.3));
+  background-size: 300% 100%;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 12px;
+}
+.research-card-gradient-border:hover::before {
+  opacity: 1;
+  animation: card-gradient-border 2s ease-in-out infinite;
+}
+
+/* Parallax effect on card icon */
+.research-card-icon-parallax {
+  transition: transform 0.3s ease;
+}
+.research-card-3d:hover .research-card-icon-parallax {
+  transform: translateY(-4px) scale(1.1);
+}
+
+/* Colored matching shadows */
+.research-card-shadow-rose { box-shadow: 0 4px 12px rgba(244, 63, 94, 0.1); }
+.research-card-shadow-violet { box-shadow: 0 4px 12px rgba(139, 92, 246, 0.1); }
+.research-card-shadow-amber { box-shadow: 0 4px 12px rgba(245, 158, 11, 0.1); }
+.research-card-shadow-emerald { box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1); }
+.research-card-shadow-rose:hover { box-shadow: 0 8px 24px rgba(244, 63, 94, 0.18); }
+.research-card-shadow-violet:hover { box-shadow: 0 8px 24px rgba(139, 92, 246, 0.18); }
+.research-card-shadow-amber:hover { box-shadow: 0 8px 24px rgba(245, 158, 11, 0.18); }
+.research-card-shadow-emerald:hover { box-shadow: 0 8px 24px rgba(16, 185, 129, 0.18); }
+
+/* 6. Welcome Screen - Floating particles (additional layer) */
+@keyframes welcome-float-particle {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-120px) translateX(var(--wp-x, 20px)) rotate(180deg); opacity: 0; }
+}
+.welcome-float-particle {
+  animation: welcome-float-particle var(--wp-duration, 4s) ease-in-out infinite;
+  animation-delay: var(--wp-delay, 0s);
+}
+
+/* Typing effect on subtitle */
+@keyframes subtitle-typing {
+  0% { width: 0; }
+  100% { width: 100%; }
+}
+.subtitle-typing-effect {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid rgba(255, 184, 0, 0.5);
+  animation: subtitle-typing 2s steps(30, end) forwards, cursor-blink 1s step-end infinite;
+  width: 0;
+}
+
+/* Honeycomb pattern overlay for welcome */
+.welcome-honeycomb-overlay {
+  background-image:
+    linear-gradient(30deg, rgba(255, 184, 0, 0.06) 12%, transparent 12.5%, transparent 87%, rgba(255, 184, 0, 0.06) 87.5%),
+    linear-gradient(150deg, rgba(255, 184, 0, 0.06) 12%, transparent 12.5%, transparent 87%, rgba(255, 184, 0, 0.06) 87.5%);
+  background-size: 60px 100px;
+  background-position: 0 0, 0 0;
+}
+
+/* Staggered entrance */
+@keyframes stagger-fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.stagger-entrance-1 { animation: stagger-fade-up 0.5s ease-out 0.1s both; }
+.stagger-entrance-2 { animation: stagger-fade-up 0.5s ease-out 0.2s both; }
+.stagger-entrance-3 { animation: stagger-fade-up 0.5s ease-out 0.35s both; }
+.stagger-entrance-4 { animation: stagger-fade-up 0.5s ease-out 0.5s both; }
+.stagger-entrance-5 { animation: stagger-fade-up 0.5s ease-out 0.65s both; }
+
+/* 7. About Panel - Blurred backdrop overlay enhancement */
+.about-backdrop-overlay {
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+}
+
+/* Animated underlines on about panel links */
+.about-animated-link {
+  position: relative;
+  text-decoration: none;
+}
+.about-animated-link::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, #FFB800, #FF8F00);
+  transition: width 0.3s ease;
+}
+.about-animated-link:hover::after {
+  width: 100%;
+}
+
+/* Profile image placeholder with gradient border */
+.profile-gradient-border {
+  position: relative;
+  padding: 2px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #FFB800, #FF8F00, #FFD54F, #FFB800);
+  background-size: 200% 200%;
+  animation: gradient-text 3s ease infinite;
+}
+.profile-gradient-border > * {
+  border-radius: 14px;
+}
+
+/* 8. Knowledge Graph - Glow effects on nodes on hover */
+.kg-node-glow {
+  filter: drop-shadow(0 0 8px var(--kg-color, rgba(255, 184, 0, 0.5)));
+  transition: filter 0.2s ease;
+}
+
+/* Edge pulse animation */
+@keyframes kg-edge-pulse {
+  0% { stroke-opacity: 0.15; stroke-width: 1; }
+  50% { stroke-opacity: 0.5; stroke-width: 2; }
+  100% { stroke-opacity: 0.15; stroke-width: 1; }
+}
+.kg-edge-pulse-active {
+  animation: kg-edge-pulse 1.5s ease-in-out infinite;
+}
+
+/* Color legend styling */
+.kg-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 184, 0, 0.1);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.dark .kg-legend-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 184, 0, 0.08);
+}
+.kg-legend-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(255, 184, 0, 0.1);
+}
+
+/* Gradient background for knowledge graph overlay */
+.kg-overlay-gradient {
+  background: linear-gradient(135deg, rgba(255, 253, 231, 0.97), rgba(255, 248, 225, 0.97));
+}
+.dark .kg-overlay-gradient {
+  background: linear-gradient(135deg, rgba(13, 13, 26, 0.97), rgba(20, 20, 40, 0.97));
+}
+
+/* 9. Dark Mode Transitions - Smooth color transitions */
+.dm-transition,
+.dm-transition *,
+.dm-transition *::before,
+.dm-transition *::after {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+}
+
+/* Frost effect on dark mode cards */
+.dark .glass-frost {
+  background: rgba(20, 20, 40, 0.6);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Improved dark mode scrollbar */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+}
+.dark ::-webkit-scrollbar-track {
+  background: rgba(13, 13, 26, 0.5);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 184, 0, 0.2);
+  border-radius: 4px;
+  border: 2px solid rgba(13, 13, 26, 0.5);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 184, 0, 0.35);
+}
+
+/* Glow effect on focused elements in dark mode */
+.dark input:focus,
+.dark textarea:focus,
+.dark [contenteditable]:focus {
+  box-shadow: 0 0 0 2px rgba(255, 184, 0, 0.15), 0 0 12px rgba(255, 184, 0, 0.08);
+}
+
+/* 10. Mobile Responsiveness Polish */
+@media (max-width: 640px) {
+  /* Prevent horizontal overflow */
+  .warm-gradient-soft,
+  .honeycomb-bg {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  /* Touch-friendly tap targets */
+  button,
+  a[role="button"],
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Compact tap targets for small icon buttons */
+  .compact-touch {
+    min-height: 36px;
+    min-width: 36px;
+  }
+
+  /* Full-height sidebar on mobile */
+  .sidebar-mobile-full {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    border-radius: 0 !important;
+  }
+}
+
+/* iOS safe area padding */
+.safe-area-input {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+.safe-area-top {
+  padding-top: env(safe-area-safe-inset-top);
+}
+
+/* Overflow fix for small screens */
+.overflow-x-contain {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* Delete confirm overlay in sidebar */
+.delete-confirm-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: rgba(255, 253, 231, 0.92);
+  border-radius: 8px;
+  animation: delete-confirm-shake 0.4s ease-in-out;
+  z-index: 2;
+}
+.dark .delete-confirm-overlay {
+  background: rgba(13, 13, 26, 0.92);
+}
+
+/* ================================================================== */
+/*  TASK 19-a: Advanced Styling Polish - Micro-Interaction Animations  */
+/* ================================================================== */
+
+/* 1. Pop animation for send button on message send */
+@keyframes send-pop {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.25); }
+  50% { transform: scale(0.92); }
+  70% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+.send-pop-anim {
+  animation: send-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 2. Wiggle on bee avatar when new message arrives */
+@keyframes bee-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(-8deg); }
+  30% { transform: rotate(6deg); }
+  45% { transform: rotate(-4deg); }
+  60% { transform: rotate(3deg); }
+  75% { transform: rotate(-1deg); }
+}
+.bee-wiggle-anim {
+  animation: bee-wiggle 0.6s ease-in-out;
+}
+
+/* 3. Micro-bounce on mic button when voice starts */
+@keyframes mic-bounce {
+  0% { transform: scale(1); }
+  20% { transform: scale(1.2); }
+  40% { transform: scale(0.9); }
+  60% { transform: scale(1.1); }
+  80% { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+.mic-bounce-anim {
+  animation: mic-bounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 4. Shake on error states */
+@keyframes error-shake {
+  0%, 100% { transform: translateX(0); }
+  10% { transform: translateX(-4px); }
+  20% { transform: translateX(4px); }
+  30% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  50% { transform: translateX(-2px); }
+  60% { transform: translateX(2px); }
+  70% { transform: translateX(-1px); }
+  80% { transform: translateX(1px); }
+}
+.error-shake-anim {
+  animation: error-shake 0.5s ease-in-out;
+}
+
+/* 5. Smooth number counter transition */
+@keyframes counter-pop {
+  0% { transform: scale(1); opacity: 1; }
+  40% { transform: scale(1.4); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.counter-pop-anim {
+  animation: counter-pop 0.3s ease-out;
+}
+
+/* ================================================================== */
+/*  Message Content Styling - Code, Links, Lists, Blockquotes          */
+/* ================================================================== */
+
+/* Code blocks within messages */
+.msg-content pre {
+  background: rgba(15, 15, 30, 0.9);
+  border: 1px solid rgba(255, 184, 0, 0.12);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 8px 0;
+  overflow-x: auto;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #e2e8f0;
+  position: relative;
+}
+.msg-content pre code {
+  background: none;
+  padding: 0;
+  border: none;
+  color: inherit;
+  font-size: inherit;
+}
+.msg-content code {
+  background: rgba(255, 184, 0, 0.08);
+  border: 1px solid rgba(255, 184, 0, 0.1);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.88em;
+  color: #c9751a;
+}
+.dark .msg-content code {
+  background: rgba(255, 184, 0, 0.1);
+  border-color: rgba(255, 184, 0, 0.12);
+  color: #FFD54F;
+}
+.dark .msg-content pre {
+  background: rgba(10, 10, 20, 0.95);
+  border-color: rgba(255, 184, 0, 0.08);
+}
+
+/* Links within messages */
+.msg-content a {
+  color: #b87a1a;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.msg-content a:hover {
+  color: #FFB800;
+  border-bottom-color: #FFB800;
+}
+.dark .msg-content a {
+  color: #FFD54F;
+}
+.dark .msg-content a:hover {
+  color: #FFB800;
+  border-bottom-color: #FFB800;
+}
+
+/* Blockquote styling with honey left border */
+.msg-content blockquote {
+  border-left: 3px solid #FFB800;
+  margin: 8px 0;
+  padding: 4px 12px;
+  background: rgba(255, 184, 0, 0.04);
+  border-radius: 0 6px 6px 0;
+  color: rgba(0, 0, 0, 0.7);
+  font-style: italic;
+}
+.dark .msg-content blockquote {
+  background: rgba(255, 184, 0, 0.06);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* List styling within messages */
+.msg-content ul {
+  list-style-type: none;
+  padding-left: 16px;
+  margin: 6px 0;
+}
+.msg-content ul li {
+  position: relative;
+  padding-left: 12px;
+  margin-bottom: 3px;
+}
+.msg-content ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #FFB800;
+}
+.msg-content ol {
+  padding-left: 20px;
+  margin: 6px 0;
+}
+.msg-content ol li {
+  margin-bottom: 3px;
+  padding-left: 4px;
+}
+.msg-content ol li::marker {
+  color: #FFB800;
+  font-weight: 600;
+}
+
+/* Paragraph spacing */
+.msg-content p {
+  margin: 4px 0;
+}
+.msg-content p + p {
+  margin-top: 8px;
+}
+
+/* ================================================================== */
+/*  Conversation Container Enhancement                                 */
+/* ================================================================== */
+
+/* Gradient overlay at top when scrolled down */
+.conversation-scroll-overlay {
+  position: relative;
+}
+.conversation-scroll-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--background), transparent);
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.conversation-scroll-overlay.is-scrolled::before {
+  opacity: 1;
+}
+
+/* Message row separator - thin gradient line */
+.msg-separator {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 184, 0, 0.1), transparent);
+  margin: 4px 16px;
+}
+.dark .msg-separator {
+  background: linear-gradient(90deg, transparent, rgba(255, 184, 0, 0.06), transparent);
+}
+
+/* Typing area highlight effect when AI is responding */
+@keyframes typing-area-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 184, 0, 0);
+  }
+  50% {
+    box-shadow: 0 0 12px rgba(255, 184, 0, 0.08), 0 -2px 8px rgba(255, 184, 0, 0.04);
+  }
+}
+.typing-area-highlight {
+  animation: typing-area-glow 2s ease-in-out infinite;
+  border-radius: 12px;
+}
+
+/* ================================================================== */
+/*  Header Refinement - Shimmer border, hover states, tooltips        */
+/* ================================================================== */
+
+/* Animated shimmer border-bottom on header */
+@keyframes header-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.header-shimmer-border::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 184, 0, 0.1) 20%, 
+    rgba(255, 184, 0, 0.4) 50%, 
+    rgba(255, 184, 0, 0.1) 80%, 
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: header-shimmer 4s linear infinite;
+}
+.dark .header-shimmer-border::after {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 184, 0, 0.05) 20%, 
+    rgba(255, 184, 0, 0.25) 50%, 
+    rgba(255, 184, 0, 0.05) 80%, 
+    transparent 100%
+  );
+  background-size: 200% 100%;
+}
+
+/* Header button hover with scale + glow */
+.header-btn-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.header-btn-hover:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 8px rgba(255, 184, 0, 0.15);
+}
+.header-btn-hover:active {
+  transform: scale(0.95);
+}
+.dark .header-btn-hover:hover {
+  box-shadow: 0 0 10px rgba(255, 184, 0, 0.12);
+}
+
+/* ================================================================== */
+/*  Input Area Polish - Animated border, sending state, char counter   */
+/* ================================================================== */
+
+/* Sending state animation - pulsing glow */
+@keyframes sending-pulse {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(255, 184, 0, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(255, 184, 0, 0.25), 0 0 30px rgba(255, 184, 0, 0.1);
+  }
+}
+.sending-pulse {
+  animation: sending-pulse 1.5s ease-in-out infinite;
+}
+
+/* Progress indicator bar for message sending */
+@keyframes send-progress {
+  0% { width: 0%; }
+  50% { width: 70%; }
+  100% { width: 100%; }
+}
+.send-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #FFB800, #FF8F00);
+  border-radius: 1px;
+  animation: send-progress 2s ease-out forwards;
+}
+
+/* Character counter colors */
+.char-counter-safe { color: #6b7280; }
+.char-counter-warn { color: #f59e0b; }
+.char-counter-danger { color: #ef4444; }
+.dark .char-counter-safe { color: #9ca3af; }
+.dark .char-counter-warn { color: #fbbf24; }
+.dark .char-counter-danger { color: #f87171; }
+
+/* ================================================================== */
+/*  Sidebar Enhancement - Glass morphism, animations                   */
+/* ================================================================== */
+
+/* Glass morphism on sidebar items */
+.sidebar-glass-item {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.sidebar-glass-item:hover {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(255, 184, 0, 0.2);
+  transform: translateX(2px);
+  box-shadow: 0 2px 8px rgba(255, 184, 0, 0.08);
+}
+.dark .sidebar-glass-item {
+  background: rgba(30, 30, 50, 0.5);
+  border-color: rgba(255, 255, 255, 0.05);
+}
+.dark .sidebar-glass-item:hover {
+  background: rgba(40, 40, 60, 0.6);
+  border-color: rgba(255, 184, 0, 0.12);
+  box-shadow: 0 2px 8px rgba(255, 184, 0, 0.04);
+}
+
+/* Slide-in animation for delete confirmation */
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.slide-in-right {
+  animation: slide-in-right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Session preview tooltip on hover */
+.session-preview-tooltip {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  margin-left: 8px;
+  background: rgba(255, 248, 225, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 184, 0, 0.15);
+  border-radius: 8px;
+  padding: 8px 10px;
+  max-width: 220px;
+  font-size: 11px;
+  color: #92400e;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.dark .session-preview-tooltip {
+  background: rgba(30, 25, 15, 0.95);
+  border-color: rgba(255, 184, 0, 0.1);
+  color: #FFD54F;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ================================================================== */
+/*  Research Cards & Publications Enhancement                          */
+/* ================================================================== */
+
+/* 3D perspective tilt on hover */
+.research-card-tilt {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+.research-card-tilt:hover {
+  transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) translateY(-4px);
+  box-shadow: 0 16px 40px rgba(255, 184, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+.dark .research-card-tilt:hover {
+  box-shadow: 0 16px 40px rgba(255, 184, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Grain/noise texture overlay on cards */
+.card-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 100px 100px;
+}
+.dark .card-grain::before {
+  opacity: 0.04;
+}
+
+/* Floating card icons animation */
+@keyframes card-icon-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-4px) rotate(2deg); }
+  50% { transform: translateY(-2px) rotate(-1deg); }
+  75% { transform: translateY(-5px) rotate(1deg); }
+}
+.card-icon-float {
+  animation: card-icon-float 4s ease-in-out infinite;
+}
+
+/* Animated progress bars for research areas */
+@keyframes research-progress {
+  from { width: 0%; }
+  to { width: var(--progress-width, 60%); }
+}
+.research-progress-bar {
+  height: 3px;
+  border-radius: 1.5px;
+  background: linear-gradient(90deg, #FFB800, #FF8F00);
+  animation: research-progress 1.5s ease-out forwards;
+  animation-delay: 0.3s;
+  width: 0;
+}
+.dark .research-progress-bar {
+  background: linear-gradient(90deg, #FFD54F, #FFB800);
+}
+
+/* ================================================================== */
+/*  Knowledge Graph Enhancement                                        */
+/* ================================================================== */
+
+/* Animated connection lines - pulsing dash-offset */
+@keyframes edge-pulse {
+  0% { stroke-dashoffset: 20; }
+  100% { stroke-dashoffset: 0; }
+}
+.kg-edge-animated {
+  stroke-dasharray: 6 4;
+  animation: edge-pulse 2s linear infinite;
+}
+
+/* Legend with fade-in */
+@keyframes legend-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.kg-legend {
+  animation: legend-fade-in 0.5s ease-out forwards;
+  animation-delay: 0.5s;
+  opacity: 0;
+}
+
+/* ================================================================== */
+/*  Welcome Screen Enhancement - Honeycomb SVG, particles, typewriter */
+/* ================================================================== */
+
+/* Animated SVG honeycomb pattern background for welcome */
+@keyframes honeycomb-bg-pan {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+.welcome-honeycomb-svg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='rgba(255,184,0,0.06)' stroke-width='1'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='rgba(255,184,0,0.04)' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 56px 100px;
+  animation: honeycomb-bg-pan 30s ease-in-out infinite;
+}
+.dark .welcome-honeycomb-svg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='rgba(255,184,0,0.04)' stroke-width='1'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='rgba(255,184,0,0.03)' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* Floating honey droplets */
+@keyframes honey-droplet-rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(var(--droplet-rise, -80px)) scale(0.3);
+    opacity: 0;
+  }
+}
+.honey-droplet {
+  animation: honey-droplet-rise var(--droplet-duration, 5s) ease-out infinite;
+  animation-delay: var(--droplet-delay, 0s);
+}
+
+/* Breathing glow on bee icon */
+@keyframes breathe-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(255, 184, 0, 0.15), 0 0 20px rgba(255, 184, 0, 0.08);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 184, 0, 0.3), 0 0 40px rgba(255, 184, 0, 0.15);
+  }
+}
+.breathe-glow {
+  animation: breathe-glow 3s ease-in-out infinite;
+}
+
+/* Typewriter effect for welcome text */
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+@keyframes typewriter-blink {
+  0%, 100% { border-color: #FFB800; }
+  50% { border-color: transparent; }
+}
+.typewriter-text {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid #FFB800;
+  animation: typewriter 1.5s steps(20, end) forwards, typewriter-blink 0.8s step-end infinite;
+}
+
+/* ================================================================== */
+/*  Dark Mode Refinement - Vignette, Glow, Contrast                   */
+/* ================================================================== */
+
+/* Subtle vignette effect in dark mode corners */
+.dark-vignette::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 60%,
+    rgba(0, 0, 0, 0.15) 85%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.dark .dark-vignette::after {
+  opacity: 1;
+}
+
+/* Glow effects on interactive elements in dark mode */
+.dark .dark-glow-interactive:hover {
+  box-shadow: 0 0 12px rgba(255, 184, 0, 0.15), 0 0 24px rgba(255, 184, 0, 0.06);
+}
+
+/* Enhanced contrast for dark mode text */
+.dark .dark-text-high-contrast {
+  color: rgba(255, 255, 255, 0.92);
+}
+.dark .dark-text-medium-contrast {
+  color: rgba(255, 255, 255, 0.75);
+}
+.dark .dark-text-muted-contrast {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* Dark mode input placeholder contrast */
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* Dark mode interactive element focus/hover states */
+.dark button:hover:not(:disabled) {
+  background-color: rgba(255, 184, 0, 0.08);
+}
+.dark a:hover {
+  color: #FFD54F;
+}
+
+/* ================================================================== */
+/*  Additional Micro-Interaction Refinements                           */
+/* ================================================================== */
+
+/* Smooth transition on message count number changes */
+.msg-count-badge {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Input area animated gradient border when focused */
+@keyframes input-border-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.input-animated-border {
+  position: relative;
+}
+.input-animated-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(90deg, #FFB800, #FF8F00, #FFD54F, #FFB800);
+  background-size: 300% 100%;
+  animation: input-border-gradient 3s ease infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.input-animated-border.input-focused::before {
+  opacity: 1;
+}
+
+/* Publication card hover enhancement */
+.publication-card-hover {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s ease,
+              border-color 0.25s ease;
+}
+.publication-card-hover:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 8px 24px rgba(255, 184, 0, 0.12);
+  border-color: rgba(255, 184, 0, 0.2);
+}
+.dark .publication-card-hover:hover {
+  box-shadow: 0 8px 24px rgba(255, 184, 0, 0.06);
+  border-color: rgba(255, 184, 0, 0.12);
+}
+
+/* ================================================================== */
+/*  Smart Onboarding - Beacon pulse effect                             */
+/* ================================================================== */
+@keyframes beacon-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 184, 0, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(255, 184, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 184, 0, 0);
+  }
+}
+
+.onboarding-beacon {
+  animation: beacon-pulse 1.5s ease-in-out infinite;
+  outline: 2px solid rgba(255, 184, 0, 0.6);
+  outline-offset: 4px;
+  border-radius: 12px;
+  z-index: 60;
+  position: relative;
+}
+
+/* Onboarding tooltip */
+.onboarding-tooltip {
+  position: fixed;
+  z-index: 70;
+  background: rgba(255, 248, 225, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 184, 0, 0.3);
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: 0 8px 32px rgba(255, 184, 0, 0.2);
+  max-width: 280px;
+}
+.dark .onboarding-tooltip {
+  background: rgba(30, 25, 15, 0.95);
+  border-color: rgba(255, 184, 0, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* ================================================================== */
+/*  Notification dropdown                                              */
+/* ================================================================== */
+.notification-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 300px;
+  max-height: 360px;
+  overflow-y: auto;
+  background: rgba(255, 248, 225, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 184, 0, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(255, 184, 0, 0.15);
+  z-index: 50;
+}
+.dark .notification-dropdown {
+  background: rgba(30, 25, 15, 0.95);
+  border-color: rgba(255, 184, 0, 0.1);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.notification-item {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 184, 0, 0.08);
+  transition: background-color 0.15s ease;
+}
+.notification-item:hover {
+  background: rgba(255, 184, 0, 0.06);
+}
+.notification-item:last-child {
+  border-bottom: none;
+}
+
+.notification-unread {
+  border-left: 3px solid #FFB800;
+}
+
+/* ================================================================== */
+/*  Quick Actions FAB                                                  */
+/* ================================================================== */
+.fab-button {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  z-index: 30;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFB800, #FF8F00);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(255, 184, 0, 0.3);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  cursor: pointer;
+  border: none;
+}
+.fab-button:hover {
+  box-shadow: 0 6px 24px rgba(255, 184, 0, 0.4);
+  transform: scale(1.05);
+}
+.fab-button.fab-open {
+  transform: rotate(45deg);
+}
+
+.fab-menu {
+  position: fixed;
+  bottom: 148px;
+  right: 20px;
+  z-index: 29;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.fab-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+}
+
+.fab-menu-item-label {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: rgba(255, 248, 225, 0.95);
+  border: 1px solid rgba(255, 184, 0, 0.2);
+  color: #92400e;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(255, 184, 0, 0.1);
+}
+.dark .fab-menu-item-label {
+  background: rgba(30, 25, 15, 0.95);
+  color: #FFD54F;
+  border-color: rgba(255, 184, 0, 0.15);
+}
+
+.fab-menu-item-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 248, 225, 0.95);
+  border: 1px solid rgba(255, 184, 0, 0.2);
+  color: #FF8F00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255, 184, 0, 0.15);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.dark .fab-menu-item-icon {
+  background: rgba(30, 25, 15, 0.95);
+  color: #FFD54F;
+  border-color: rgba(255, 184, 0, 0.15);
+}
+.fab-menu-item-icon:hover {
+  transform: scale(1.1);
+  background: rgba(255, 184, 0, 0.15);
+}
+
+/* ================================================================== */
+/*  Pinned message indicator                                           */
+/* ================================================================== */
+.msg-pinned {
+  border: 2px solid rgba(255, 184, 0, 0.4) !important;
+  box-shadow: 0 0 8px rgba(255, 184, 0, 0.15);
+}
+.dark .msg-pinned {
+  border-color: rgba(255, 184, 0, 0.25) !important;
+  box-shadow: 0 0 8px rgba(255, 184, 0, 0.08);
+}
+
+.pinned-section {
+  background: rgba(255, 248, 225, 0.6);
+  border: 1px solid rgba(255, 184, 0, 0.15);
+  border-radius: 12px;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+.dark .pinned-section {
+  background: rgba(30, 25, 15, 0.5);
+  border-color: rgba(255, 184, 0, 0.1);
+}
+
+.pinned-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(255, 184, 0, 0.1);
+  border: 1px solid rgba(255, 184, 0, 0.15);
+  font-size: 10px;
+  color: #92400e;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  max-width: 200px;
+}
+.dark .pinned-chip {
+  background: rgba(255, 184, 0, 0.08);
+  border-color: rgba(255, 184, 0, 0.1);
+  color: #FFD54F;
+}
+.pinned-chip:hover {
+  background: rgba(255, 184, 0, 0.18);
+  border-color: rgba(255, 184, 0, 0.25);
+}
+
+/* ================================================================== */
+/*  Conversation Themes - accent color overrides                       */
+/* ================================================================== */
+[data-theme="ocean"] .glass-honey,
+.theme-ocean-accent {
+  --theme-accent: #0ea5e9;
+  --theme-accent-light: #38bdf8;
+  --theme-accent-dark: #0284c7;
+}
+
+[data-theme="forest"] .glass-honey,
+.theme-forest-accent {
+  --theme-accent: #10b981;
+  --theme-accent-light: #34d399;
+  --theme-accent-dark: #059669;
+}
+
+[data-theme="sunset"] .glass-honey,
+.theme-sunset-accent {
+  --theme-accent: #f97316;
+  --theme-accent-light: #fb923c;
+  --theme-accent-dark: #ea580c;
+}
+
+[data-theme="lavender"] .glass-honey,
+.theme-lavender-accent {
+  --theme-accent: #a78bfa;
+  --theme-accent-light: #c4b5fd;
+  --theme-accent-dark: #8b5cf6;
+}
+
+/* Theme color dot selector */
+.theme-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.theme-dot:hover {
+  transform: scale(1.15);
+}
+.theme-dot.theme-dot-active {
+  border-color: #FFB800;
+  transform: scale(1.1);
+  box-shadow: 0 0 8px rgba(255, 184, 0, 0.3);
+}
+
+/* ================================================================== */
+/*  Summary Modal                                                      */
+/* ================================================================== */
+.summary-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.summary-modal-content {
+  background: rgba(255, 248, 225, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 184, 0, 0.2);
+  border-radius: 20px;
+  padding: 24px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 16px 48px rgba(255, 184, 0, 0.2);
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.dark .summary-modal-content {
+  background: rgba(30, 25, 15, 0.95);
+  border-color: rgba(255, 184, 0, 0.1);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+}
+
+/* ================================================================== */
+/*  Pin button on message hover                                        */
+/* ================================================================== */
+.pin-btn {
+  opacity: 0;
+  transition: opacity 0.2s ease, color 0.15s ease;
+}
+.msg-bubble-hover:hover .pin-btn,
+.pin-btn.pin-active {
+  opacity: 1;
+}
+.pin-btn.pin-active {
+  color: #FFB800;
+}
+
+/* ================================================================== */
+/*  Theme selector dropdown                                            */
+/* ================================================================== */
+.theme-selector-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 200px;
+  background: rgba(255, 248, 225, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 184, 0, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(255, 184, 0, 0.15);
+  z-index: 50;
+  padding: 8px;
+}
+.dark .theme-selector-dropdown {
+  background: rgba(30, 25, 15, 0.95);
+  border-color: rgba(255, 184, 0, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  font-size: 12px;
+  color: #92400e;
+}
+.dark .theme-option {
+  color: #FFD54F;
+}
+.theme-option:hover {
+  background: rgba(255, 184, 0, 0.1);
+}
+.theme-option.theme-option-active {
+  background: rgba(255, 184, 0, 0.15);
+  font-weight: 600;
+}
+
+/* ================================================================== */
+/*  Advanced Micro-Interaction Animations                              */
+/* ================================================================== */
+
+/* Pop animation for send button */
+@keyframes send-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.25); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+.send-pop { animation: send-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* Wiggle animation for bee avatar on new message */
+@keyframes bee-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(-4deg); }
+  30% { transform: rotate(4deg); }
+  45% { transform: rotate(-3deg); }
+  60% { transform: rotate(3deg); }
+  75% { transform: rotate(-1deg); }
+}
+.bee-wiggle { animation: bee-wiggle 0.6s ease-in-out; }
+
+/* Error shake animation */
+@keyframes error-shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-6px); }
+  30% { transform: translateX(6px); }
+  45% { transform: translateX(-4px); }
+  60% { transform: translateX(4px); }
+  75% { transform: translateX(-2px); }
+}
+.error-shake { animation: error-shake 0.4s ease-in-out; }
+
+/* Pulsing beacon for onboarding */
+@keyframes beacon-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 184, 0, 0.6); }
+  70% { box-shadow: 0 0 0 12px rgba(255, 184, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 184, 0, 0); }
+}
+.beacon-pulse {
+  animation: beacon-pulse 1.5s ease-in-out infinite;
+  border-radius: 12px;
+}
+
+/* ================================================================== */
+/*  Message Content Styling                                            */
+/* ================================================================== */
+
+/* Code blocks within messages */
+.msg-content pre,
+.msg-content code {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+}
+.msg-content pre {
+  background: rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  padding: 10px 14px;
+  overflow-x: auto;
+  margin: 8px 0;
+  line-height: 1.5;
+}
+.dark .msg-content pre {
+  background: rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+.msg-content code {
+  background: rgba(255, 184, 0, 0.1);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+.dark .msg-content code {
+  background: rgba(255, 184, 0, 0.15);
+}
+.msg-content pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 12px;
+}
+
+/* Links within messages */
+.msg-content a {
+  color: #92400e;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 184, 0, 0.3);
+  transition: border-color 0.2s, color 0.2s;
+}
+.msg-content a:hover {
+  border-bottom-color: #FFB800;
+  color: #FFB800;
+}
+.dark .msg-content a {
+  color: #FFD54F;
+  border-bottom-color: rgba(255, 213, 79, 0.3);
+}
+.dark .msg-content a:hover {
+  border-bottom-color: #FFD54F;
+}
+
+/* Lists within messages */
+.msg-content ul, .msg-content ol {
+  padding-left: 20px;
+  margin: 6px 0;
+}
+.msg-content ul { list-style-type: disc; }
+.msg-content ol { list-style-type: decimal; }
+.msg-content li {
+  margin: 2px 0;
+  line-height: 1.6;
+}
+
+/* Blockquotes within messages */
+.msg-content blockquote {
+  border-left: 3px solid #FFB800;
+  padding-left: 12px;
+  margin: 8px 0;
+  color: rgba(0, 0, 0, 0.6);
+  font-style: italic;
+}
+.dark .msg-content blockquote {
+  border-left-color: #FFD54F;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Paragraph spacing */
+.msg-content p {
+  margin: 4px 0;
+  line-height: 1.65;
+}
+.msg-content p:first-child { margin-top: 0; }
+.msg-content p:last-child { margin-bottom: 0; }
+
+/* ================================================================== */
+/*  Conversation Container Enhancement                                 */
+/* ================================================================== */
+
+/* Gradient fade at top of conversation when scrolled */
+.conversation-scroll-fade {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background: linear-gradient(to bottom, var(--background), transparent);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Subtle row separator */
+.msg-separator {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 184, 0, 0.15), transparent);
+  margin: 4px 16px;
+}
+
+/* Typing area highlight */
+@keyframes typing-area-glow {
+  0%, 100% { background-color: rgba(255, 184, 0, 0.03); }
+  50% { background-color: rgba(255, 184, 0, 0.08); }
+}
+.typing-area-active {
+  animation: typing-area-glow 2s ease-in-out infinite;
+  border-radius: 12px;
+}
+
+/* ================================================================== */
+/*  Header Refinement                                                  */
+/* ================================================================== */
+
+/* Shimmer border bottom */
+@keyframes header-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.header-shimmer-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 184, 0, 0.4), rgba(255, 213, 79, 0.6), rgba(255, 184, 0, 0.4), transparent);
+  background-size: 200% 100%;
+  animation: header-shimmer 4s linear infinite;
+}
+
+/* Header button hover states */
+.header-btn-hover {
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.header-btn-hover:hover {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 6px rgba(255, 184, 0, 0.3));
+}
+.header-btn-hover:active {
+  transform: scale(0.95);
+}
+
+/* ================================================================== */
+/*  Sending State Animation                                            */
+/* ================================================================== */
+
+@keyframes sending-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+.sending-indicator {
+  animation: sending-pulse 1s ease-in-out infinite;
+}
+
+/* Character counter color states */
+.char-counter-ok { color: rgba(0, 0, 0, 0.3); }
+.char-counter-warn { color: #FF8F00; }
+.char-counter-danger { color: #dc2626; }
+.dark .char-counter-ok { color: rgba(255, 255, 255, 0.3); }
+.dark .char-counter-warn { color: #FFB800; }
+.dark .char-counter-danger { color: #f87171; }
+
+/* ================================================================== */
+/*  Sidebar Enhancement                                                */
+/* ================================================================== */
+
+.sidebar-item-glass {
+  background: rgba(255, 248, 225, 0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 184, 0, 0.08);
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+.sidebar-item-glass:hover {
+  background: rgba(255, 248, 225, 0.7);
+  border-color: rgba(255, 184, 0, 0.2);
+  transform: translateX(2px);
+}
+.dark .sidebar-item-glass {
+  background: rgba(30, 25, 15, 0.5);
+  border-color: rgba(255, 184, 0, 0.05);
+}
+.dark .sidebar-item-glass:hover {
+  background: rgba(30, 25, 15, 0.8);
+  border-color: rgba(255, 184, 0, 0.15);
+}
+
+/* Delete confirmation slide-in */
+@keyframes slide-in-right {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.delete-confirm-slide {
+  animation: slide-in-right 0.25s ease-out;
+}
+
+/* ================================================================== */
+/*  Research Cards Advanced Effects                                    */
+/* ================================================================== */
+
+/* 3D perspective tilt */
+.research-card-3d-tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+.research-card-3d-tilt:hover {
+  transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) translateY(-4px);
+}
+
+/* Floating icon animation */
+@keyframes icon-float-3d {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(3deg); }
+}
+.icon-float-3d {
+  animation: icon-float-3d 3s ease-in-out infinite;
+}
+
+/* ================================================================== */
+/*  Knowledge Graph Advanced Effects                                   */
+/* ================================================================== */
+
+/* Animated connection lines */
+@keyframes edge-pulse {
+  0% { stroke-dashoffset: 20; }
+  100% { stroke-dashoffset: 0; }
+}
+.kg-edge-animated {
+  stroke-dasharray: 5 5;
+  animation: edge-pulse 1.5s linear infinite;
+}
+
+/* Node glow on hover */
+.kg-node-hover:hover {
+  filter: drop-shadow(0 0 8px rgba(255, 184, 0, 0.5));
+  transition: filter 0.2s ease;
+}
+
+/* ================================================================== */
+/*  Welcome Screen Advanced Effects                                    */
+/* ================================================================== */
+
+/* Breathing glow on bee icon */
+@keyframes breathe-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 184, 0, 0.2),
+                0 0 40px rgba(255, 184, 0, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 184, 0, 0.4),
+                0 0 60px rgba(255, 184, 0, 0.2);
+  }
+}
+.breathe-glow {
+  animation: breathe-glow 3s ease-in-out infinite;
+  border-radius: 50%;
+}
+
+/* Typewriter effect for welcome text */
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+.typewriter-text {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid #FFB800;
+  animation: typewriter 2s steps(30) forwards, blink-caret 0.75s step-end infinite;
+}
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: #FFB800; }
+}
+
+/* ================================================================== */
+/*  Dark Mode Refinement                                               */
+/* ================================================================== */
+
+/* Vignette effect in dark mode */
+.dark .dark-vignette::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.3) 100%);
+  z-index: 9998;
+}
+
+/* Glow effects on interactive elements in dark mode */
+.dark .dark-glow-interactive:hover {
+  box-shadow: 0 0 12px rgba(255, 184, 0, 0.2),
+              0 0 24px rgba(255, 184, 0, 0.1);
+}
+
+/* Pinned message golden border */
+.pinned-msg-border {
+  border: 2px solid rgba(255, 184, 0, 0.3) !important;
+  box-shadow: 0 0 12px rgba(255, 184, 0, 0.08);
+}
+.dark .pinned-msg-border {
+  border-color: rgba(255, 213, 79, 0.25) !important;
+  box-shadow: 0 0 12px rgba(255, 213, 79, 0.06);
+}
+
+/* ================================================================== */
+/*  Notification Badge Pulse                                           */
+/* ================================================================== */
+@keyframes badge-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+.notification-badge-pulse {
+  animation: badge-pulse 2s ease-in-out infinite;
+}
+
+/* ================================================================== */
+/*  Quick Actions FAB                                                  */
+/* ================================================================== */
+@keyframes fab-entrance {
+  from { transform: scale(0) rotate(-180deg); opacity: 0; }
+  to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.fab-entrance { animation: fab-entrance 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+@keyframes fab-item-pop {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.fab-item-pop { animation: fab-item-pop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+
+/* ================================================================== */
+/*  TASK 13-a: World-Class Styling Improvements                        */
+/* ================================================================== */
+
+/* 1. Animated Gradient Mesh Background */
+@keyframes mesh-blob-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -20px) scale(1.1); }
+  50% { transform: translate(-20px, 15px) scale(0.95); }
+  75% { transform: translate(15px, 25px) scale(1.05); }
+}
+@keyframes mesh-blob-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-25px, 20px) scale(1.08); }
+  50% { transform: translate(20px, -15px) scale(0.92); }
+  75% { transform: translate(-15px, -20px) scale(1.05); }
+}
+@keyframes mesh-blob-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(20px, 15px) scale(1.12); }
+  66% { transform: translate(-25px, -10px) scale(0.9); }
+}
+@keyframes mesh-blob-4 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-15px, 20px) scale(0.95); }
+  66% { transform: translate(25px, -15px) scale(1.1); }
+}
+
+.gradient-mesh-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.gradient-mesh-overlay .mesh-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.12;
+}
+.dark .gradient-mesh-overlay .mesh-blob {
+  opacity: 0.08;
+}
+.gradient-mesh-overlay .mesh-blob:nth-child(1) {
+  width: 400px;
+  height: 400px;
+  top: -10%;
+  left: -5%;
+  background: radial-gradient(circle, #FFB800, #FF8F00);
+  animation: mesh-blob-1 20s ease-in-out infinite;
+}
+.gradient-mesh-overlay .mesh-blob:nth-child(2) {
+  width: 350px;
+  height: 350px;
+  top: 60%;
+  right: -10%;
+  background: radial-gradient(circle, #FFD54F, #FFB800);
+  animation: mesh-blob-2 25s ease-in-out infinite;
+}
+.gradient-mesh-overlay .mesh-blob:nth-child(3) {
+  width: 300px;
+  height: 300px;
+  bottom: -5%;
+  left: 30%;
+  background: radial-gradient(circle, #FF8F00, #FFCA28);
+  animation: mesh-blob-3 22s ease-in-out infinite;
+}
+.gradient-mesh-overlay .mesh-blob:nth-child(4) {
+  width: 250px;
+  height: 250px;
+  top: 30%;
+  right: 25%;
+  background: radial-gradient(circle, #c084fc, #a78bfa);
+  opacity: 0.06;
+  animation: mesh-blob-4 28s ease-in-out infinite;
+}
+.dark .gradient-mesh-overlay .mesh-blob:nth-child(4) {
+  opacity: 0.04;
+}
+
+/* 2. Enhanced 3D Scene - Honey-amber glow ring + reflection */
+@keyframes scene-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(255, 184, 0, 0.15), 0 0 30px rgba(255, 184, 0, 0.05), inset 0 0 15px rgba(255, 184, 0, 0.03);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(255, 184, 0, 0.25), 0 0 50px rgba(255, 184, 0, 0.1), inset 0 0 25px rgba(255, 184, 0, 0.05);
+  }
+}
+.dark .scene-glow-pulse {
+  animation: scene-glow-pulse-dark 4s ease-in-out infinite;
+}
+@keyframes scene-glow-pulse-dark {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(255, 184, 0, 0.08), 0 0 30px rgba(255, 184, 0, 0.03), inset 0 0 15px rgba(255, 184, 0, 0.02);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(255, 184, 0, 0.15), 0 0 50px rgba(255, 184, 0, 0.06), inset 0 0 25px rgba(255, 184, 0, 0.03);
+  }
+}
+.scene-glow-pulse {
+  animation: scene-glow-pulse 4s ease-in-out infinite;
+}
+
+/* Scene reflection effect at bottom */
+.scene-reflection::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 40%;
+  background: linear-gradient(to top,
+    rgba(255, 184, 0, 0.06) 0%,
+    transparent 100%
+  );
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 4;
+  filter: blur(2px);
+}
+.dark .scene-reflection::after {
+  background: linear-gradient(to top,
+    rgba(255, 184, 0, 0.03) 0%,
+    transparent 100%
+  );
+}
+
+/* 3. Message Bubble Enhancements */
+/* Inner glow on hover */
+.msg-inner-glow {
+  transition: box-shadow 0.3s ease;
+}
+.msg-inner-glow:hover {
+  box-shadow: inset 0 0 20px rgba(255, 184, 0, 0.08), 0 0 12px rgba(255, 184, 0, 0.1);
+}
+.dark .msg-inner-glow:hover {
+  box-shadow: inset 0 0 20px rgba(255, 184, 0, 0.04), 0 0 12px rgba(255, 184, 0, 0.05);
+}
+
+/* Breathing glow on latest message */
+@keyframes msg-breathe {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 184, 0, 0), 0 1px 3px rgba(0,0,0,0.04);
+  }
+  50% {
+    box-shadow: 0 0 8px rgba(255, 184, 0, 0.15), 0 1px 3px rgba(0,0,0,0.04);
+  }
+}
+.msg-breathe {
+  animation: msg-breathe 3s ease-in-out infinite;
+}
+.dark .msg-breathe {
+  animation: msg-breathe-dark 3s ease-in-out infinite;
+}
+@keyframes msg-breathe-dark {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 184, 0, 0), 0 1px 3px rgba(0,0,0,0.1);
+  }
+  50% {
+    box-shadow: 0 0 8px rgba(255, 184, 0, 0.08), 0 1px 3px rgba(0,0,0,0.1);
+  }
+}
+
+/* User message gradient accent stripe */
+.msg-user-accent {
+  border-right: 3px solid transparent;
+  border-image: linear-gradient(to bottom, #FFB800, #FF8F00) 1;
+}
+/* Assistant message gradient accent stripe */
+.msg-assistant-accent {
+  border-left: 3px solid transparent;
+  border-image: linear-gradient(to bottom, #c084fc, #a78bfa) 1;
+}
+
+/* Smooth height transition for messages */
+.msg-height-transition {
+  transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  overflow: hidden;
+}
+
+/* 4. Micro-interaction Improvements */
+/* Button hover scale + glow */
+.btn-micro-hover {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+.btn-micro-hover:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 8px rgba(255, 184, 0, 0.15);
+}
+.dark .btn-micro-hover:hover {
+  box-shadow: 0 0 8px rgba(255, 184, 0, 0.08);
+}
+
+/* Button press animation */
+.btn-micro-hover:active {
+  transform: scale(0.97);
+  transition: transform 0.08s ease;
+}
+
+/* CSS-only ripple effect */
+.ripple-enhanced {
+  position: relative;
+  overflow: hidden;
+}
+.ripple-enhanced::after {
+  content: '';
+  position: absolute;
+  top: var(--ripple-y, 50%);
+  left: var(--ripple-x, 50%);
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 184, 0, 0.15);
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease, opacity 0.5s ease;
+  opacity: 0;
+}
+.ripple-enhanced:active::after {
+  width: 200px;
+  height: 200px;
+  opacity: 1;
+  transition: 0s;
+}
+
+/* Input expanding glow on focus */
+@keyframes input-expand-glow {
+  0% {
+    box-shadow: 0 0 4px rgba(255, 184, 0, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 12px rgba(255, 184, 0, 0.15), 0 0 24px rgba(255, 184, 0, 0.05);
+  }
+  100% {
+    box-shadow: 0 0 8px rgba(255, 184, 0, 0.1), 0 0 16px rgba(255, 184, 0, 0.03);
+  }
+}
+.input-expand-glow:focus-within {
+  animation: input-expand-glow 1.5s ease-in-out infinite;
+}
+
+/* Topic chip pop animation */
+@keyframes chip-pop {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.08); }
+  60% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+.chip-pop-anim {
+  animation: chip-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 5. Enhanced Header/Toolbar */
+/* Header shimmer line animation */
+@keyframes header-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.header-shimmer-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255, 184, 0, 0.1) 20%,
+    rgba(255, 184, 0, 0.5) 50%,
+    rgba(255, 184, 0, 0.1) 80%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: header-shimmer 4s ease-in-out infinite;
+}
+
+/* Header button tooltip-like glow on hover */
+.header-btn-glow {
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+.header-btn-glow:hover {
+  box-shadow: 0 0 12px rgba(255, 184, 0, 0.15), 0 0 4px rgba(255, 184, 0, 0.1);
+  transform: translateY(-1px);
+}
+.dark .header-btn-glow:hover {
+  box-shadow: 0 0 12px rgba(255, 184, 0, 0.1), 0 0 4px rgba(255, 184, 0, 0.06);
+}
+
+/* 6. Better Scrollbar and Overflow Styling */
+/* Enhanced conversation scrollbar */
+.conversation-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.conversation-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 8px 0;
+}
+.conversation-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(255, 184, 0, 0.2), rgba(255, 184, 0, 0.4), rgba(255, 184, 0, 0.2));
+  border-radius: 10px;
+  border: 1px solid transparent;
+}
+.conversation-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(255, 184, 0, 0.3), rgba(255, 184, 0, 0.6), rgba(255, 184, 0, 0.3));
+}
+.dark .conversation-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(255, 184, 0, 0.15), rgba(255, 184, 0, 0.3), rgba(255, 184, 0, 0.15));
+}
+
+/* Scroll-snap for research cards */
+.research-scroll-snap {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.research-scroll-snap > * {
+  scroll-snap-align: start;
+}
+
+/* Fade-out gradient at top/bottom of scrollable areas */
+.scroll-fade-top::before,
+.scroll-fade-bottom::after {
+  content: '';
+  position: sticky;
+  left: 0;
+  right: 0;
+  height: 20px;
+  pointer-events: none;
+  z-index: 5;
+  display: block;
+}
+.scroll-fade-top::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--background, #FFFDE7), transparent);
+}
+.scroll-fade-bottom::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--background, #FFFDE7), transparent);
+}
+
+/* 7. Footer Enhancement */
+/* Gradient border on top of footer */
+.footer-gradient-border {
+  position: relative;
+}
+.footer-gradient-border::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255, 184, 0, 0.1) 15%,
+    rgba(255, 184, 0, 0.3) 50%,
+    rgba(255, 184, 0, 0.1) 85%,
+    transparent 100%
+  );
+}
+
+/* Animated footer icons */
+@keyframes footer-icon-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.05); }
+}
+.footer-animated-icon {
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.footer-animated-icon:hover {
+  color: #FFB800;
+  animation: footer-icon-float 1s ease-in-out infinite;
+}
+
+/* "Made with love" heartbeat animation */
+@keyframes love-heartbeat {
+  0%, 100% { transform: scale(1); display: inline-block; }
+  10% { transform: scale(1.15); }
+  20% { transform: scale(1); }
+  30% { transform: scale(1.1); }
+  40% { transform: scale(1); }
+}
+.love-heartbeat {
+  display: inline-block;
+  animation: love-heartbeat 2s ease-in-out infinite;
+}
+
+/* 8. Conversation Area Polish */
+/* Subtle background pattern for conversation area */
+.conversation-bg-pattern {
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(255, 184, 0, 0.02) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(192, 132, 252, 0.015) 0%, transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(255, 143, 0, 0.015) 0%, transparent 50%);
+}
+.dark .conversation-bg-pattern {
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(255, 184, 0, 0.01) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(192, 132, 252, 0.008) 0%, transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(255, 143, 0, 0.008) 0%, transparent 50%);
+}
+
+/* Date separator styling */
+.date-separator {
+  position: relative;
+  text-align: center;
+  margin: 12px 0;
+}
+.date-separator::before,
+.date-separator::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: calc(50% - 40px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 184, 0, 0.15), transparent);
+}
+.date-separator::before { left: 0; }
+.date-separator::after { right: 0; }
+
+/* Scroll-to-bottom floating button enhancement */
+@keyframes scroll-btn-bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-3px); }
+}
+.scroll-btn-float {
+  animation: scroll-btn-bounce 2s ease-in-out infinite;
+}
+
+/* Typing indicator sound wave animation */
+@keyframes sound-wave-1 {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
+}
+@keyframes sound-wave-2 {
+  0%, 100% { height: 6px; }
+  50% { height: 16px; }
+}
+@keyframes sound-wave-3 {
+  0%, 100% { height: 3px; }
+  50% { height: 10px; }
+}
+.sound-wave-bar {
+  display: inline-block;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #FFB800, #FF8F00);
+  margin: 0 1.5px;
+  transition: height 0.15s ease;
+}
+.sound-wave-bar:nth-child(1) { animation: sound-wave-1 0.8s ease-in-out infinite; }
+.sound-wave-bar:nth-child(2) { animation: sound-wave-2 0.7s ease-in-out infinite 0.1s; }
+.sound-wave-bar:nth-child(3) { animation: sound-wave-3 0.9s ease-in-out infinite 0.2s; }
+.sound-wave-bar:nth-child(4) { animation: sound-wave-2 0.75s ease-in-out infinite 0.15s; }
+.sound-wave-bar:nth-child(5) { animation: sound-wave-1 0.85s ease-in-out infinite 0.25s; }
+
+/* Reduce motion overrides for new animations */
+.reduce-motion .gradient-mesh-overlay .mesh-blob,
+.reduce-motion .scene-glow-pulse,
+.reduce-motion .msg-breathe,
+.reduce-motion .sound-wave-bar,
+.reduce-motion .love-heartbeat,
+.reduce-motion .footer-animated-icon,
+.reduce-motion .scroll-btn-float,
+.reduce-motion .timeline-glow-line {
+  animation: none !important;
+}
+
+/* ================================================================== */
+/*  Timeline glow line animation                                       */
+/* ================================================================== */
+@keyframes timeline-glow-pulse {
+  0%, 100% { box-shadow: 0 0 4px rgba(255, 184, 0, 0.15); }
+  50% { box-shadow: 0 0 12px rgba(255, 184, 0, 0.4); }
+}
+
+.timeline-glow-line {
+  animation: timeline-glow-pulse 3s ease-in-out infinite;
+}
+
+/* ================================================================== */
+/*  Stats donut chart CSS                                              */
+/* ================================================================== */
+.stats-donut {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stats-donut-hole {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.dark .stats-donut-hole {
+  background: rgba(20, 20, 40, 0.9);
+}
+
+/* ================================================================== */
+/*  Streaming text shimmer for image generation                        */
+/* ================================================================== */
+@keyframes img-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.img-gen-shimmer {
+  background: linear-gradient(90deg,
+    rgba(255, 184, 0, 0.05) 0%,
+    rgba(255, 184, 0, 0.15) 50%,
+    rgba(255, 184, 0, 0.05) 100%
+  );
+  background-size: 200% 100%;
+  animation: img-shimmer 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+/* ================================================================== */
+/*  Streaming cursor enhanced animation                                */
+/* ================================================================== */
+@keyframes streaming-cursor-bounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-3px); opacity: 0.7; }
+}
+
+.streaming-cursor-anim {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: linear-gradient(180deg, #FFB800, #FF8F00);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: cursor-blink 1s step-end infinite, streaming-cursor-bounce 0.6s ease-in-out infinite;
+  border-radius: 1px;
+}
+
+/* ================================================================== */
+/*  TASK 13: Major Styling Improvements                                */
+/* ================================================================== */
+
+/* 1. Animated Gradient Mesh Background - slowly moving gradient blobs */
+@keyframes mesh-blob-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -40px) scale(1.1); }
+  50% { transform: translate(-20px, 20px) scale(0.95); }
+  75% { transform: translate(15px, 35px) scale(1.05); }
+}
+@keyframes mesh-blob-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-35px, 25px) scale(1.08); }
+  50% { transform: translate(25px, -30px) scale(0.92); }
+  75% { transform: translate(-15px, -20px) scale(1.12); }
+}
+@keyframes mesh-blob-3 {
+  0%, 100% { transform: translate(0, 0) scale(1.05); }
+  33% { transform: translate(20px, -35px) scale(0.95); }
+  66% { transform: translate(-25px, 15px) scale(1.1); }
+}
+
+.gradient-mesh-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.gradient-mesh-bg::before {
+  content: '';
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  top: -10%;
+  left: -5%;
+  background: radial-gradient(circle, rgba(255, 184, 0, 0.08) 0%, transparent 70%);
+  animation: mesh-blob-1 20s ease-in-out infinite;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+.gradient-mesh-bg::after {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  bottom: -10%;
+  right: -5%;
+  background: radial-gradient(circle, rgba(255, 213, 79, 0.06) 0%, transparent 70%);
+  animation: mesh-blob-2 25s ease-in-out infinite;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+.dark .gradient-mesh-bg::before {
+  background: radial-gradient(circle, rgba(255, 184, 0, 0.04) 0%, transparent 70%);
+}
+.dark .gradient-mesh-bg::after {
+  background: radial-gradient(circle, rgba(255, 213, 79, 0.03) 0%, transparent 70%);
+}
+
+/* Additional mesh blob via inner element */
+.gradient-mesh-blob-3 {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 143, 0, 0.05) 0%, transparent 70%);
+  animation: mesh-blob-3 22s ease-in-out infinite;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+}
+.dark .gradient-mesh-blob-3 {
+  background: radial-gradient(circle, rgba(255, 143, 0, 0.03) 0%, transparent 70%);
+}
+
+/* 2. Research Timeline Styling */
+@keyframes timeline-line-glow {
+  0%, 100% { box-shadow: 0 0 4px rgba(255, 184, 0, 0.15); }
+  50% { box-shadow: 0 0 12px rgba(255, 184, 0, 0.3); }
+}
+.timeline-glow-line {
+  animation: timeline-line-glow 3s ease-in-out infinite;
+}
+
+@keyframes timeline-node-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 184, 0, 0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(255, 184, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 184, 0, 0); }
+}
+.timeline-node-pulse {
+  animation: timeline-node-pulse 2s ease-in-out infinite;
+}
+
+.timeline-milestone {
+  position: relative;
+  padding-left: 36px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.timeline-milestone:hover {
+  transform: translateX(4px);
+  background-color: rgba(255, 184, 0, 0.06);
+  border-radius: 8px;
+}
+.timeline-milestone::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 24px;
+  bottom: -12px;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(255, 184, 0, 0.4), rgba(255, 184, 0, 0.1));
+}
+.timeline-milestone:last-child::before {
+  display: none;
+}
+.timeline-milestone-dot {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFB800, #FF8F00);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  z-index: 2;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.timeline-milestone:hover .timeline-milestone-dot {
+  transform: scale(1.2);
+  box-shadow: 0 0 12px rgba(255, 184, 0, 0.4);
+}
+.dark .timeline-milestone-dot {
+  border-color: rgba(13, 13, 26, 0.8);
+}
+.timeline-milestone-year {
+  font-size: 11px;
+  font-weight: 700;
+  color: #FFB800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.timeline-milestone-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground);
+  line-height: 1.4;
+}
+.timeline-milestone-desc {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+  margin-top: 2px;
+}
+
+/* 3. Scroll-to-bottom floating button */
+@keyframes scroll-btn-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.scroll-to-bottom-btn {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFB800, #FF8F00);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(255, 184, 0, 0.3);
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: scroll-btn-bounce 2s ease-in-out infinite;
+}
+.scroll-to-bottom-btn:hover {
+  transform: translateX(-50%) scale(1.1);
+  box-shadow: 0 6px 24px rgba(255, 184, 0, 0.4);
+}
+.dark .scroll-to-bottom-btn {
+  border-color: rgba(13, 13, 26, 0.3);
+}
+
+/* 4. Sound Wave Typing Indicator */
+@keyframes sound-bar-1 {
+  0%, 100% { height: 4px; }
+  50% { height: 16px; }
+}
+@keyframes sound-bar-2 {
+  0%, 100% { height: 8px; }
+  50% { height: 20px; }
+}
+@keyframes sound-bar-3 {
+  0%, 100% { height: 6px; }
+  50% { height: 14px; }
+}
+@keyframes sound-bar-4 {
+  0%, 100% { height: 10px; }
+  50% { height: 18px; }
+}
+.sound-wave-bar {
+  width: 3px;
+  border-radius: 1.5px;
+  background: linear-gradient(180deg, #FFB800, #FF8F00);
+  transition: height 0.15s ease;
+}
+.sound-wave-bar:nth-child(1) { animation: sound-bar-1 0.8s ease-in-out infinite; }
+.sound-wave-bar:nth-child(2) { animation: sound-bar-2 0.8s ease-in-out infinite 0.1s; }
+.sound-wave-bar:nth-child(3) { animation: sound-bar-3 0.8s ease-in-out infinite 0.2s; }
+.sound-wave-bar:nth-child(4) { animation: sound-bar-4 0.8s ease-in-out infinite 0.15s; }
+.sound-wave-bar:nth-child(5) { animation: sound-bar-1 0.8s ease-in-out infinite 0.25s; }
+
+/* 5. Enhanced Conversation Container */
+.conversation-container-enhanced {
+  position: relative;
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 184, 0, 0.08);
+  border-radius: 16px;
+}
+.dark .conversation-container-enhanced {
+  background: rgba(15, 15, 30, 0.3);
+  border-color: rgba(255, 184, 0, 0.05);
+}
+
+/* Subtle dot pattern inside conversation area */
+.conversation-dot-pattern {
+  background-image: radial-gradient(circle, rgba(255, 184, 0, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.dark .conversation-dot-pattern {
+  background-image: radial-gradient(circle, rgba(255, 184, 0, 0.03) 1px, transparent 1px);
+}
+
+/* 6. Enhanced Footer with gradient border */
+.footer-gradient-border::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 184, 0, 0.3), rgba(255, 213, 79, 0.5), rgba(255, 184, 0, 0.3), transparent);
+  pointer-events: none;
+}
+.dark .footer-gradient-border::before {
+  background: linear-gradient(90deg, transparent, rgba(255, 184, 0, 0.15), rgba(255, 213, 79, 0.25), rgba(255, 184, 0, 0.15), transparent);
+}
+
+@keyframes footer-icon-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(5deg); }
+}
+.footer-icon-anim {
+  animation: footer-icon-float 3s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* 7. Chat Stats Donut Chart Enhancement */
+.stats-donut {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+.stats-donut:hover {
+  transform: scale(1.05);
+}
+
+/* Stats card with gradient accent */
+.stats-card-accent {
+  position: relative;
+  overflow: hidden;
+}
+.stats-card-accent::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #FFB800, #FF8F00);
+  border-radius: 3px 3px 0 0;
+}
+
+/* 8. Topic Chip Enhanced Hover */
+@keyframes topic-chip-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+.topic-chip-pop {
+  animation: topic-chip-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 9. Enhanced Image Dialog */
+.image-dialog-shimmer {
+  background: linear-gradient(90deg, 
+    rgba(255, 184, 0, 0.05) 0%,
+    rgba(255, 184, 0, 0.15) 50%,
+    rgba(255, 184, 0, 0.05) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* 10. Floating Badge Glow for new features */
+@keyframes badge-new-glow {
+  0%, 100% { box-shadow: 0 0 4px rgba(255, 184, 0, 0.3); }
+  50% { box-shadow: 0 0 12px rgba(255, 184, 0, 0.5); }
+}
+.badge-new-glow {
+  animation: badge-new-glow 2s ease-in-out infinite;
+}
+
+/* 11. Message bubble reaction enhanced */
+@keyframes reaction-pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.reaction-pop-anim {
+  animation: reaction-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 12. Quick Reply Chip Enhancement */
+.quick-reply-chip {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.quick-reply-chip:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 4px 12px rgba(255, 184, 0, 0.12);
+}
+.quick-reply-chip:active {
+  transform: scale(0.97);
+}
+.quick-reply-chip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+.quick-reply-chip:hover::after {
+  transform: translateX(100%);
+}
+
+/* 13. Tooltip-style toast notification enhancement */
+@keyframes toast-slide-in {
+  from { transform: translateY(-20px) scale(0.9); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+.toast-slide-in {
+  animation: toast-slide-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 14. Ambient particles for scene area */
+@keyframes ambient-particle {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+  10% { opacity: 0.4; }
+  90% { opacity: 0.4; }
+  100% { transform: translateY(var(--ap-y, -40px)) translateX(var(--ap-x, 10px)) scale(0.3); opacity: 0; }
+}
+.ambient-particle {
+  animation: ambient-particle var(--ap-duration, 4s) ease-in-out infinite;
+  animation-delay: var(--ap-delay, 0s);
+}
+
+/* 15. Glass morphism enhancement - frosted glass effect */
+.glass-frosted {
+  background: rgba(255, 253, 231, 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.dark .glass-frosted {
+  background: rgba(15, 15, 30, 0.6);
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* 16. Button ripple effect enhancement */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+.btn-ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease, opacity 0.4s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+.btn-ripple:active::after {
+  width: 200%;
+  height: 200%;
+  opacity: 1;
+  transition: 0s;
+}
+
+/* ================================================================== */
+/*  Task 13-b: Enhanced Chat Message Typography & Readability          */
+/* ================================================================== */
+.msg-content p {
+  line-height: 1.6;
+  margin-bottom: 0.5em;
+}
+.msg-content p:last-child {
+  margin-bottom: 0;
+}
+
+.msg-content strong {
+  color: #b45309;
+  font-weight: 600;
+}
+.dark .msg-content strong {
+  color: #fbbf24;
+}
+
+.msg-content em {
+  color: #d97706;
+  font-style: italic;
+}
+.dark .msg-content em {
+  color: #fcd34d;
+}
+
+.msg-content ul,
+.msg-content ol {
+  padding-left: 1.25em;
+  margin: 0.4em 0;
+}
+
+.msg-content ul {
+  list-style-type: disc;
+}
+
+.msg-content ol {
+  list-style-type: decimal;
+}
+
+.msg-content li {
+  line-height: 1.5;
+  margin-bottom: 0.25em;
+}
+
+.msg-content li::marker {
+  color: rgba(255, 184, 0, 0.7);
+}
+
+.msg-content code {
+  background: rgba(255, 184, 0, 0.1);
+  color: #92400e;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.88em;
+  font-family: var(--font-mono);
+}
+.dark .msg-content code {
+  background: rgba(255, 184, 0, 0.12);
+  color: #fcd34d;
+}
+
+.msg-content pre {
+  background: rgba(255, 184, 0, 0.06);
+  border: 1px solid rgba(255, 184, 0, 0.12);
+  border-radius: 8px;
+  padding: 0.75em;
+  overflow-x: auto;
+  margin: 0.5em 0;
+}
+.dark .msg-content pre {
+  background: rgba(0, 0, 0, 0.2);
+  border-color: rgba(255, 184, 0, 0.08);
+}
+
+.msg-content pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.85em;
+}
+
+.msg-content blockquote {
+  border-left: 3px solid #FFB800;
+  padding-left: 0.75em;
+  margin: 0.5em 0;
+  font-style: italic;
+  color: rgba(0, 0, 0, 0.55);
+}
+.dark .msg-content blockquote {
+  border-left-color: rgba(255, 184, 0, 0.5);
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.msg-content a {
+  color: #d97706;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.15s ease;
+}
+.msg-content a:hover {
+  color: #b45309;
+}
+.dark .msg-content a {
+  color: #fbbf24;
+}
+.dark .msg-content a:hover {
+  color: #fcd34d;
+}
+
+.msg-content h1,
+.msg-content h2,
+.msg-content h3,
+.msg-content h4,
+.msg-content h5,
+.msg-content h6 {
+  font-weight: 600;
+  margin-top: 0.6em;
+  margin-bottom: 0.3em;
+  line-height: 1.3;
+}
+
+.msg-content h1 { font-size: 1.25em; }
+.msg-content h2 { font-size: 1.15em; }
+.msg-content h3 { font-size: 1.05em; }
+
+.msg-content hr {
+  border: none;
+  border-top: 1px solid rgba(255, 184, 0, 0.15);
+  margin: 0.6em 0;
+}
+.dark .msg-content hr {
+  border-top-color: rgba(255, 184, 0, 0.1);
+}
+
+.msg-content table {
+  border-collapse: collapse;
+  margin: 0.5em 0;
+  width: 100%;
+  font-size: 0.9em;
+}
+
+.msg-content th,
+.msg-content td {
+  border: 1px solid rgba(255, 184, 0, 0.15);
+  padding: 0.35em 0.5em;
+  text-align: left;
+}
+.dark .msg-content th,
+.dark .msg-content td {
+  border-color: rgba(255, 184, 0, 0.1);
+}
+
+.msg-content th {
+  background: rgba(255, 184, 0, 0.08);
+  font-weight: 600;
+}
+
+/* ================================================================== */
+/*  Task 13-b: Ambient Particle System Enhancement                     */
+/* ================================================================== */
+@keyframes ambient-float {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0.15; }
+  25% { transform: translateY(-15px) translateX(5px); opacity: 0.25; }
+  50% { transform: translateY(-5px) translateX(-3px); opacity: 0.2; }
+  75% { transform: translateY(-20px) translateX(8px); opacity: 0.15; }
+}
+
+.ambient-dot {
+  position: absolute;
+  width: var(--ambient-size, 4px);
+  height: var(--ambient-size, 4px);
+  border-radius: 50%;
+  background: rgba(255, 184, 0, 0.3);
+  pointer-events: none;
+  animation: ambient-float var(--ambient-duration, 8s) ease-in-out infinite;
+  animation-delay: var(--ambient-delay, 0s);
+}
+
+.dark .ambient-dot {
+  background: rgba(255, 184, 0, 0.2);
+}
+
+/* ================================================================== */
+/*  Task 13-b: Conversation Area Glass Panel                           */
+/* ================================================================== */
+.conversation-panel {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 184, 0, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(255, 184, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.dark .conversation-panel {
+  background: rgba(15, 15, 30, 0.5);
+  border-color: rgba(255, 184, 0, 0.06);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* ================================================================== */
+/*  Task 13-b: Header Title Subtle Animation                           */
+/* ================================================================== */
+@keyframes title-shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.title-shimmer {
+  background-size: 300% 100%;
+  animation: title-shimmer 6s ease infinite;
+}
+
+/* ================================================================== */
+/*  Task 13-b: Enhanced Status Bar Glow Line                           */
+/* ================================================================== */
+.status-glow-line {
+  position: relative;
+}
+
+.status-glow-line::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 184, 0, 0.3), transparent);
+}
+
+/* ================================================================== */
+/*  Task 13-b: Improved Typing Indicator - Honey-themed Dots           */
+/* ================================================================== */
+@keyframes typing-honey-dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.3; background-color: rgba(255, 184, 0, 0.3); }
+  40% { transform: scale(1); opacity: 1; background-color: rgba(255, 184, 0, 0.8); }
+}
+
+.typing-honey-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  animation: typing-honey-dot 1.4s ease-in-out infinite;
+}
+.typing-honey-dot:nth-child(1) { animation-delay: 0s; }
+.typing-honey-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-honey-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* ================================================================== */
+/*  Task 13-b: Enhanced Search Highlight                               */
+/* ================================================================== */
+.search-highlight {
+  background: rgba(255, 184, 0, 0.25);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+.dark .search-highlight {
+  background: rgba(255, 184, 0, 0.3);
+}
+
+/* ================================================================== */
+/*  Task 13-b: Time Divider for Message Timestamp Grouping             */
+/* ================================================================== */
+.time-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+.time-divider::before,
+.time-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 184, 0, 0.15), transparent);
+}
+.time-divider span {
+  font-size: 10px;
+  color: rgba(255, 184, 0, 0.4);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ================================================================== */
+/*  Horizontal split layout - panel styles                            */
+/* ================================================================== */
+
+/* Bee scene mobile height (overridden on desktop by flex-1) */
+.bee-scene-mobile {
+  height: min(35vh, 300px);
+}
+
+/* On desktop, the bee scene fills available space in left panel */
+@media (min-width: 768px) {
+  .bee-scene-mobile {
+    height: auto;
+    min-height: 250px;
+  }
+}
+
+/* Panel divider line */
+.panel-divider {
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 184, 0, 0.2),
+    transparent
+  );
+  flex-shrink: 0;
+}
+
+/* Notification dropdown z-index fix */
+.notification-dropdown {
+  z-index: 50;
+}

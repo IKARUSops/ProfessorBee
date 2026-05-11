@@ -1,0 +1,2 @@
+kokoro-tts>=0.0.1
+faster-whisper>=0.10.0
