@@ -52,7 +52,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Create models directory and download Kokoro model files
 RUN mkdir -p models && \
     curl -L https://github.com/nazdridoy/kokoro-tts/releases/download/v1.0.0/kokoro-v1.0.onnx -o models/kokoro-v1.0.onnx && \
-    curl -L https://github.com/nazdridoy/kokoro-tts/releases/download/v1.0.0/voices-v1.0.bin -o models/voices-v1.0.bin
+    curl -L https://github.com/nazdridoy/kokoro-tts/releases/download/v1.0.0/voices-v1.0.bin -o models/voices-v1.0.bin && \
+    test -s models/kokoro-v1.0.onnx && \
+    test -s models/voices-v1.0.bin
 
 # Copy package files for runtime
 COPY package*.json ./

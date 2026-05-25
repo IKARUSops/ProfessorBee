@@ -1,16 +1,66 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { exec } from 'child_process';
+import { execFile } from 'child_process';
 import { promisify } from 'util';
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import * as os from 'os';
 
-const execAsync = promisify(exec);
+const execFileAsync = promisify(execFile);
+const DEFAULT_TTS_TIMEOUT_MS = 300000;
 
 interface TTSRequestBody {
   text: string;
   voice?: string;
   speed?: number;
+}
+
+interface ResolvedModelPaths {
+  modelPath: string;
+  voicesPath: string;
+}
+
+interface ExecResult {
+  stdout: string;
+  stderr: string;
+}
+
+async function commandExists(commandName: string): Promise<boolean> {
+  try {
+    await execFileAsync('sh', ['-lc', `command -v ${commandName}`]);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function resolveModelPaths(): Promise<ResolvedModelPaths | null> {
+  const cwd = process.cwd();
+  const candidateDirs = [
+    path.join(cwd, 'models'),
+    '/app/models',
+    '/home/site/wwwroot/models',
+  ];
+
+  for (const dir of candidateDirs) {
+    const modelPath = path.join(dir, 'kokoro-v1.0.onnx');
+    const voicesPath = path.join(dir, 'voices-v1.0.bin');
+
+    try {
+      await fs.access(modelPath);
+      await fs.access(voicesPath);
+      return { modelPath, voicesPath };
+    } catch {
+      // Try next candidate path.
+    }
+  }
+
+  return null;
+}
+
+async function resolveKokoroScriptPath(): Promise<string> {
+  const scriptPath = path.join(process.cwd(), 'scripts', 'kokoro-tts.py');
+  await fs.access(scriptPath);
+  return scriptPath;
 }
 
 /**
@@ -32,7 +82,20 @@ async function getPythonExecutable(): Promise<string> {
     return venvPython;
   } catch {
     // Fallback to system Python
-    return isWindows ? 'python.exe' : 'python';
+    if (isWindows) {
+      return 'python.exe';
+    }
+
+    // Azure/Linux containers sometimes expose python3 but not python.
+    if (await commandExists('python')) {
+      return 'python';
+    }
+    if (await commandExists('python3')) {
+      return 'python3';
+    }
+
+    // Keep a final default for error reporting path.
+    return 'python';
   }
 }
 
@@ -91,6 +154,7 @@ function sanitizeTextForTTS(text: string): string {
 export async function POST(request: NextRequest) {
   const tempDir = os.tmpdir();
   const tempFile = path.join(tempDir, `tts-${Date.now()}-${Math.random().toString(36).slice(2)}.wav`);
+  let inputFile = '';
 
   try {
     const body: TTSRequestBody = await request.json();
@@ -117,47 +181,38 @@ export async function POST(request: NextRequest) {
 
     // Get Python executable from venv or system
     const pythonExe = await getPythonExecutable();
-    const projectDir = process.cwd();
-    const modelPath = path.join(projectDir, 'models', 'kokoro-v1.0.onnx');
-    const voicesPath = path.join(projectDir, 'models', 'voices-v1.0.bin');
+    const resolvedPaths = await resolveModelPaths();
+    const kokoroScriptPath = await resolveKokoroScriptPath();
+
+    if (!resolvedPaths) {
+      return NextResponse.json({
+        audioAvailable: false,
+        text: truncatedText,
+        message: 'Kokoro model files not found in expected locations',
+        error: 'Missing kokoro-v1.0.onnx or voices-v1.0.bin in ./models, /app/models, or /home/site/wwwroot/models',
+      });
+    }
+
+    const { modelPath, voicesPath } = resolvedPaths;
     
     try {
       // Create temporary files for input text and output audio
-      const inputFile = path.join(tempDir, `tts-input-${Date.now()}-${Math.random().toString(36).slice(2)}.txt`);
-      const pythonScriptFile = path.join(tempDir, `tts-script-${Date.now()}-${Math.random().toString(36).slice(2)}.py`);
+      inputFile = path.join(tempDir, `tts-input-${Date.now()}-${Math.random().toString(36).slice(2)}.txt`);
       
       // Write text to input file
       await fs.writeFile(inputFile, truncatedText, 'utf8');
-      
-      // Create Python script that calls convert_text_to_audio with the input file
-      const pythonCode = `import sys
-from kokoro_tts import convert_text_to_audio
 
-try:
-    convert_text_to_audio(
-        input_file=${JSON.stringify(inputFile)},
-        output_file=${JSON.stringify(tempFile)},
-        voice='af_nova',
-        model_path=${JSON.stringify(modelPath)},
-        voices_path=${JSON.stringify(voicesPath)}
-    )
-    print("SUCCESS")
-except Exception as e:
-    print(f"ERROR: {e}", file=sys.stderr)
-    sys.exit(1)
-`;
-
-      await fs.writeFile(pythonScriptFile, pythonCode);
-      
-      const command = `"${pythonExe}" "${pythonScriptFile}"`;
       console.log('[TTS API] Using Python:', pythonExe);
       console.log('[TTS API] Generating audio with Kokoro...');
       
-      const { stdout, stderr } = await execAsync(command, {
-        timeout: 120000,
-        shell: true,
-        env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
-      });
+      const { stdout, stderr } = await execFileAsync(
+        pythonExe,
+        [kokoroScriptPath, inputFile, tempFile, modelPath, voicesPath, 'af_nova'],
+        {
+          timeout: DEFAULT_TTS_TIMEOUT_MS,
+          env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
+        }
+      ) as ExecResult;
       
       if (stderr && !stderr.includes('UserWarning')) {
         console.warn('[TTS API] Python stderr:', stderr);
@@ -177,7 +232,6 @@ except Exception as e:
       const audioBuffer = await fs.readFile(tempFile);
       await fs.unlink(tempFile).catch(() => {});
       await fs.unlink(inputFile).catch(() => {});
-      await fs.unlink(pythonScriptFile).catch(() => {});
 
       return NextResponse.json({
         audioAvailable: true,
@@ -185,20 +239,35 @@ except Exception as e:
         format: 'wav',
         text: truncatedText,
       });
-    } catch (kokError) {
+    } catch (kokError: unknown) {
       console.error('[TTS API] Kokoro error:', kokError);
       await fs.unlink(tempFile).catch(() => {});
+      if (inputFile) {
+        await fs.unlink(inputFile).catch(() => {});
+      }
+
+      const err = kokError as { message?: string; stderr?: string; stdout?: string };
+      const details = [
+        err?.message || String(kokError),
+        err?.stderr ? `stderr: ${err.stderr}` : '',
+        err?.stdout ? `stdout: ${err.stdout}` : '',
+      ]
+        .filter(Boolean)
+        .join(' | ');
       
       return NextResponse.json({
         audioAvailable: false,
         text: truncatedText,
         message: 'Kokoro TTS generation failed. Ensure model files are downloaded to ./models/',
-        error: kokError instanceof Error ? kokError.message : String(kokError),
+        error: details,
       });
     }
   } catch (error) {
     console.error('[TTS API] Error:', error);
     await fs.unlink(tempFile).catch(() => {});
+    if (inputFile) {
+      await fs.unlink(inputFile).catch(() => {});
+    }
     
     return NextResponse.json(
       { error: 'TTS failed', details: error instanceof Error ? error.message : 'Unknown error' },

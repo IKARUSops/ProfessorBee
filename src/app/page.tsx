@@ -117,6 +117,8 @@ const RESEARCH_TOPICS = [
   { label: 'Innovation', icon: Lightbulb, color: 'bg-yellow-100 text-yellow-700 border-yellow-200 dark:bg-yellow-900/20 dark:text-yellow-300 dark:border-yellow-800' },
 ];
 
+const TTS_CHUNK_MAX_LENGTH = 220;
+
 // Research Highlights cards
 const RESEARCH_HIGHLIGHTS = [
   {
@@ -1231,6 +1233,8 @@ export default function Home() {
   const [showKnowledgeGraph, setShowKnowledgeGraph] = useState(false);
   const [knowledgeGraphData, setKnowledgeGraphData] = useState<{ nodes: Array<{ id: string; label: string; type: string }>; edges: Array<{ source: string; target: string; label: string }> } | null>(null);
   const [knowledgeGraphLoading, setKnowledgeGraphLoading] = useState(false);
+  const ttsQueueRunIdRef = useRef(0);
+  const ttsQueueRef = useRef<Array<{ serial: number; text: string }>>([]);
 
   // Feature: Conversation Search
   const [searchQuery, setSearchQuery] = useState('');
@@ -1838,44 +1842,52 @@ export default function Home() {
   const playAudio = useCallback(async (base64Audio: string) => {
     if (!audioContext) return;
 
-    try {
-      const binaryString = atob(base64Audio);
-      const bytes = new Uint8Array(binaryString.length);
-      for (let i = 0; i < binaryString.length; i++) {
-        bytes[i] = binaryString.charCodeAt(i);
-      }
+    return new Promise<void>(async (resolve) => {
+      try {
+        if (audioContext.state === 'suspended') {
+          await audioContext.resume();
+        }
 
-      const audioBuffer = await audioContext.decodeAudioData(bytes.buffer);
+        const binaryString = atob(base64Audio);
+        const bytes = new Uint8Array(binaryString.length);
+        for (let i = 0; i < binaryString.length; i++) {
+          bytes[i] = binaryString.charCodeAt(i);
+        }
 
-      const analyser = audioContext.createAnalyser();
-      analyser.fftSize = 256;
-      analyserRef.current = analyser;
+        const audioBuffer = await audioContext.decodeAudioData(bytes.buffer);
 
-      const source = audioContext.createBufferSource();
-      source.buffer = audioBuffer;
-      source.connect(analyser);
-      analyser.connect(audioContext.destination);
-      audioSourceRef.current = source;
+        const analyser = audioContext.createAnalyser();
+        analyser.fftSize = 256;
+        analyserRef.current = analyser;
 
-      setAnimationState('talking');
-      setIsSpeaking(true);
-      startLipSync(analyser);
-      source.start(0);
+        const source = audioContext.createBufferSource();
+        source.buffer = audioBuffer;
+        source.connect(analyser);
+        analyser.connect(audioContext.destination);
+        audioSourceRef.current = source;
 
-      source.onended = () => {
+        setAnimationState('talking');
+        setIsSpeaking(true);
+        startLipSync(analyser);
+        source.start(0);
+
+        source.onended = () => {
+          setAnimationState('idle');
+          setIsSpeaking(false);
+          setMouthOpen(0);
+          cancelAnimationFrame(lipSyncFrameRef.current);
+          audioSourceRef.current = null;
+          analyserRef.current = null;
+          resolve();
+        };
+      } catch (error) {
+        console.error('Audio playback error:', error);
         setAnimationState('idle');
         setIsSpeaking(false);
         setMouthOpen(0);
-        cancelAnimationFrame(lipSyncFrameRef.current);
-        audioSourceRef.current = null;
-        analyserRef.current = null;
-      };
-    } catch (error) {
-      console.error('Audio playback error:', error);
-      setAnimationState('idle');
-      setIsSpeaking(false);
-      setMouthOpen(0);
-    }
+        resolve();
+      }
+    });
   }, [audioContext, setAnimationState, setIsSpeaking, setMouthOpen, startLipSync]);
 
   // Stop current audio
@@ -1894,12 +1906,127 @@ export default function Home() {
     setMouthOpen(0);
   }, [setAnimationState, setIsSpeaking, setMouthOpen]);
 
+  const splitTextForTTS = useCallback((text: string) => {
+    const normalized = text.replace(/\s+/g, ' ').trim();
+    if (!normalized) {
+      return [] as Array<{ serial: number; text: string }>;
+    }
+
+    const sentences = normalized.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [normalized];
+    const chunks: Array<{ serial: number; text: string }> = [];
+    let buffer = '';
+
+    const pushBuffer = () => {
+      const trimmed = buffer.trim();
+      if (trimmed) {
+        chunks.push({ serial: chunks.length + 1, text: trimmed });
+      }
+      buffer = '';
+    };
+
+    for (const sentence of sentences) {
+      const trimmedSentence = sentence.trim();
+      if (!trimmedSentence) continue;
+
+      if (trimmedSentence.length > TTS_CHUNK_MAX_LENGTH) {
+        pushBuffer();
+        for (let index = 0; index < trimmedSentence.length; index += TTS_CHUNK_MAX_LENGTH) {
+          const slice = trimmedSentence.slice(index, index + TTS_CHUNK_MAX_LENGTH).trim();
+          if (slice) {
+            chunks.push({ serial: chunks.length + 1, text: slice });
+          }
+        }
+        continue;
+      }
+
+      const candidate = buffer ? `${buffer} ${trimmedSentence}` : trimmedSentence;
+      if (candidate.length <= TTS_CHUNK_MAX_LENGTH) {
+        buffer = candidate;
+      } else {
+        pushBuffer();
+        buffer = trimmedSentence;
+      }
+    }
+
+    pushBuffer();
+    return chunks;
+  }, []);
+
+  const resetTTSQueue = useCallback(() => {
+    ttsQueueRunIdRef.current += 1;
+    ttsQueueRef.current = [];
+    stopAudio();
+  }, [stopAudio]);
+
+  const playTTSQueue = useCallback(async (text: string) => {
+    if (!audioEnabled) return;
+
+    const runId = ++ttsQueueRunIdRef.current;
+    const queue = splitTextForTTS(text);
+    ttsQueueRef.current = queue;
+
+    if (queue.length === 0) {
+      return;
+    }
+
+    const chunkPromises = queue.map(async (chunk) => {
+      try {
+        const ttsResponse = await fetch('/api/tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: chunk.text }),
+        });
+        const ttsData = await ttsResponse.json();
+        return {
+          serial: chunk.serial,
+          audio: ttsData.audioAvailable && ttsData.audio ? (ttsData.audio as string) : null,
+        };
+      } catch (error) {
+        console.warn('TTS chunk failed:', error);
+        return { serial: chunk.serial, audio: null };
+      }
+    });
+
+    const readyChunks = new Map<number, string | null>();
+    let nextSerial = 1;
+
+    while (chunkPromises.length > 0) {
+      const wrappedPromises = chunkPromises.map((promise, index) => (
+        promise.then((result) => ({ result, index }))
+      ));
+
+      const { result, index } = await Promise.race(wrappedPromises);
+      chunkPromises.splice(index, 1);
+      readyChunks.set(result.serial, result.audio);
+
+      while (readyChunks.has(nextSerial)) {
+        if (ttsQueueRunIdRef.current !== runId) {
+          return;
+        }
+
+        const audio = readyChunks.get(nextSerial);
+        readyChunks.delete(nextSerial);
+
+        if (audio) {
+          await playAudio(audio);
+        }
+
+        nextSerial += 1;
+      }
+    }
+
+    if (ttsQueueRunIdRef.current === runId) {
+      ttsQueueRef.current = [];
+    }
+  }, [audioEnabled, playAudio, splitTextForTTS]);
+
   // Send message with SSE streaming
   const sendMessage = useCallback(async (message: string) => {
     if (!message.trim() || isTyping) return;
 
     const userMessage = message.trim();
     setInputValue('');
+    resetTTSQueue();
     addMessage({ role: 'user', content: userMessage });
     setAnimationState('thinking');
     setIsTyping(true);
@@ -2003,17 +2130,9 @@ export default function Home() {
         }
 
         // Try TTS
-        if (audioEnabled && displayText) {
+        if (displayText) {
           try {
-            const ttsResponse = await fetch('/api/tts', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ text: displayText }),
-            });
-            const ttsData = await ttsResponse.json();
-            if (ttsData.audioAvailable && ttsData.audio) {
-              await playAudio(ttsData.audio);
-            }
+            await playTTSQueue(displayText);
           } catch (ttsError) {
             console.warn('TTS failed:', ttsError);
           }
@@ -2055,17 +2174,9 @@ export default function Home() {
         }
 
         // Try TTS
-        if (audioEnabled) {
+        if (data.text) {
           try {
-            const ttsResponse = await fetch('/api/tts', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ text: data.text }),
-            });
-            const ttsData = await ttsResponse.json();
-            if (ttsData.audioAvailable && ttsData.audio) {
-              await playAudio(ttsData.audio);
-            }
+            await playTTSQueue(data.text);
           } catch (ttsError) {
             console.warn('TTS failed:', ttsError);
           }
@@ -2114,6 +2225,9 @@ export default function Home() {
 
   const toggleAudio = () => {
     if (audioEnabled && isSpeaking) stopAudio();
+    if (audioEnabled) {
+      resetTTSQueue();
+    }
     setAudioEnabled(!audioEnabled);
   };
 
